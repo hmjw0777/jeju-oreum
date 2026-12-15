@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설문대할망이 들려주는 제주 오름 6곳</title>
+<meta name="description" content="성산일출봉부터 아부오름까지, 제주 오름 6곳을 설문대할망 말투로 소개합니다.">
+<style>
+  :root {
+    --bg: #f4efe6;
+    --card: #fffdf8;
+    --ink: #2b2a26;
+    --muted: #6b665c;
+    --green: #2f5d46;
+    --green-soft: #dfeadf;
+    --stone: #8a6d4b;
+    --line: #e2d9c8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    line-height: 1.75;
+  }
+  header {
+    background: linear-gradient(160deg, #2f5d46 0%, #4a7a5c 60%, #8a6d4b 140%);
+    color: #fff;
+    padding: 64px 20px 56px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 18px; font-size: clamp(1.6rem, 5vw, 2.4rem); letter-spacing: -0.02em; line-height: 1.3; }
+  header p { max-width: 640px; margin: 0 auto; font-size: 1.02rem; opacity: .95; }
+  nav {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(244,239,230,.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+    padding: 10px 12px;
+  }
+  nav a {
+    color: var(--green); text-decoration: none; font-size: .9rem; font-weight: 600;
+    padding: 5px 12px; border-radius: 999px; background: var(--green-soft);
+  }
+  nav a:hover, nav a:focus-visible { background: var(--green); color: #fff; outline: none; }
+  main { max-width: 820px; margin: 0 auto; padding: 28px 16px 48px; }
+  article {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 24px 20px;
+    margin-bottom: 22px;
+    scroll-margin-top: 70px;
+    box-shadow: 0 2px 10px rgba(60,50,30,.05);
+  }
+  article h2 { margin: 0 0 4px; font-size: 1.45rem; color: var(--green); }
+  .num { color: var(--stone); font-weight: 700; margin-right: 8px; }
+  .where { margin: 0 0 14px; color: var(--muted); font-size: .94rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 16px; }
+  .stat { background: var(--green-soft); border-radius: 10px; padding: 10px 12px; }
+  .stat b { display: block; font-size: .78rem; color: var(--muted); font-weight: 600; }
+  .stat span { font-size: 1.05rem; font-weight: 700; color: var(--green); }
+  .stat small { color: var(--muted); font-weight: 400; font-size: .8rem; }
+  .row { margin: 10px 0; }
+  .row b { color: var(--stone); margin-right: 6px; }
+  .tip { background: #fbf1dc; border-left: 4px solid #d9a441; border-radius: 6px; padding: 10px 14px; margin-top: 14px; font-size: .95rem; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 20px 56px; max-width: 640px; margin: 0 auto; }
+  footer a { color: var(--green); }
+  @media (max-width: 480px) { article { padding: 20px 16px 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+</header>
+<nav id="nav" aria-label="오름 바로가기"></nav>
+<main id="list"></main>
+<footer>
+  <p id="note"></p>
+  <p>높이와 걷는 시간은 대략적인 값이니, 가기 전에 공식 안내를 꼭 확인해 주세요.</p>
+  <p><a href="https://github.com/hmjw0777/jeju-oreum">GitHub 저장소</a></p>
+</footer>
+<script>
+const DATA = {"title":"설문대할망이 들려주는 제주 오름 6곳 이야기","intro":"아이고, 우리 강아지 왔느냐. 이리 앉아 보라. 이 할망이 치마폭에 흙을 퍼 날라 한라산을 쌓을 적에, 치마 터진 구멍으로 흙이 한 줌씩 새어 나왔주. 그게 땅에 떨어져 오름이 되었으니, 제주에 오름이 360개 남짓이나 되는 거라. 그중에서도 이 할망이 아끼는 여섯 곳 얘기를 해 주마.","note":"걷는 시간은 보통 걸음으로 걸었을 때 대강 그렇다는 얘기라. 날씨랑 몸 상태에 따라 달라지니 서두르지 말고 천천히 다녀오라, 알았주?","oreums":[{"id":1,"name":"성산일출봉","location":{"address":"서귀포시 성산읍 성산리","area":"제주 동쪽 끝"},"height":{"above_sea_m":182,"own_m":null,"approximate":false},"walking":{"to_summit_min":{"min":25,"max":25},"round_trip_min":{"min":50,"max":50}},"best_season":{"season":"봄","detail":"3~4월이면 둘레에 유채꽃이 노랗게 피어난다. 새해 첫 해돋이 보러 가도 좋고."},"story":"5천 년쯤 전에 얕은 바닷속에서 불이 터져 솟은 봉우리라. 2007년엔 유네스코 세계자연유산에도 이름을 올렸지 않으냐.","tips":null},{"id":2,"name":"새별오름","location":{"address":"제주시 애월읍 봉성리","area":"제주 서쪽 중산간"},"height":{"above_sea_m":519,"own_m":null,"approximate":false},"walking":{"to_summit_min":{"min":25,"max":25},"round_trip_min":{"min":50,"max":50}},"best_season":{"season":"가을","detail":"10~11월이면 오름이 온통 은빛 억새로 덮인다."},"story":"초저녁 하늘에 홀로 뜬 샛별 같다 해서 \u0027새별오름\u0027이라 불렀주. 봄마다 들불축제로 오름 한쪽을 불로 태우는데, 그 장관이 볼 만하다.","tips":null},{"id":3,"name":"다랑쉬오름","location":{"address":"제주시 구좌읍 세화리","area":"제주 동쪽 중산간"},"height":{"above_sea_m":382,"own_m":227,"approximate":true},"walking":{"to_summit_min":{"min":30,"max":40},"round_trip_min":{"min":90,"max":90}},"best_season":{"season":"가을","detail":"억새가 피고 하늘이 맑으면 멀리 성산일출봉까지 보이주."},"story":"분화구가 보름달처럼 둥글다 해서 \u0027달랑쉬\u0027, 월랑봉이라고도 불렀다. 생김새가 반듯하고 우아해서 \u0027오름의 여왕\u0027이라는 별명도 얻었주.","tips":null},{"id":4,"name":"용눈이오름","location":{"address":"제주시 구좌읍 종달리","area":"제주 동쪽 중산간"},"height":{"above_sea_m":248,"own_m":88,"approximate":true},"walking":{"to_summit_min":{"min":20,"max":20},"round_trip_min":{"min":40,"max":40}},"best_season":{"season":"가을","detail":"억새와 부드러운 능선 위로 노을 지는 저녁이 좋다."},"story":"용이 누웠다가 하늘로 올라간 자리 같다 해서 \u0027용눈이\u0027라 불렀주. 곡선이 하도 고와서 사진 찍는 사람들이 즐겨 찾는다.","tips":"정해 둔 길로만 걸으라. 분화구랑 능선의 풀밭을 지키려면 길 밖으로 나가선 안 된다. 바람이 센 날이 많으니 겉옷을 챙기고, 쓰레기는 도로 가져가라. 해 지면 길이 어두우니 지기 전에 내려오는 게 좋주."},{"id":5,"name":"따라비오름","location":{"address":"서귀포시 표선면 가시리","area":"제주 동남쪽 중산간"},"height":{"above_sea_m":342,"own_m":107,"approximate":true},"walking":{"to_summit_min":{"min":20,"max":25},"round_trip_min":{"min":60,"max":60}},"best_season":{"season":"가을","detail":"10~11월이면 억새가 오름 전체를 물들인다."},"story":"분화구 세 개가 이어진 모양이 어머니와 아이처럼 다정해 \u0027오름의 군무\u0027라 칭찬받았주. 옆 모지오름, 어미오름과 짝을 이룬다고도 한다.","tips":null},{"id":6,"name":"아부오름","location":{"address":"제주시 구좌읍 송당리","area":"제주 동쪽 중산간"},"height":{"above_sea_m":301,"own_m":51,"approximate":true},"walking":{"to_summit_min":{"min":10,"max":10},"round_trip_min":{"min":30,"max":30}},"best_season":{"season":"가을","detail":"억새가 피고 분화구 둘레에 노을이 드는 저녁이 좋다."},"story":"\u0027아버지 오름\u0027이라는 뜻으로 불렀다고들 하주. 둥근 분화구 안이 넓고 평평해서 꼭 커다란 원형 무대 같다.","tips":null}]};
+
+function el(tag, attrs, children) {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]);
+  }
+  (children || []).forEach(c => e.appendChild(c));
+  return e;
+}
+function range(r, unit) { return r.min === r.max ? r.min + unit : r.min + '~' + r.max + unit; }
+function minutes(r) {
+  const hi = r.max;
+  if (hi >= 60 && hi % 30 === 0) {
+    const h = Math.floor(hi / 60), m = hi % 60;
+    return (r.min === r.max ? '' : r.min + '~') + (m ? h + '시간 ' + m + '분' : h + '시간');
+  }
+  return range(r, '분');
+}
+function stat(label, value, sub) {
+  const s = el('div', { class: 'stat' }, [el('b', { text: label })]);
+  const v = el('span', { text: value });
+  if (sub) v.appendChild(el('small', { text: ' ' + sub }));
+  s.appendChild(v);
+  return s;
+}
+
+document.getElementById('title').textContent = DATA.title;
+document.getElementById('intro').textContent = DATA.intro;
+document.getElementById('note').textContent = DATA.note;
+
+const nav = document.getElementById('nav');
+const list = document.getElementById('list');
+
+DATA.oreums.forEach(o => {
+  nav.appendChild(el('a', { href: '#o' + o.id, text: o.name }));
+
+  const h = o.height;
+  const heightText = (h.approximate ? '약 ' : '') + h.above_sea_m + 'm';
+  const own = h.own_m ? '오름 자체 약 ' + h.own_m + 'm' : '';
+
+  const art = el('article', { id: 'o' + o.id }, [
+    el('h2', {}, [el('span', { class: 'num', text: o.id }), document.createTextNode(o.name)]),
+    el('p', { class: 'where', text: o.location.address + ' · ' + o.location.area }),
+    el('div', { class: 'stats' }, [
+      stat('해발 높이', heightText, own),
+      stat('정상까지', minutes(o.walking.to_summit_min)),
+      stat('왕복', minutes(o.walking.round_trip_min)),
+      stat('추천 계절', o.best_season.season)
+    ]),
+    el('p', { class: 'row' }, [el('b', { text: '가면 좋은 때' }), document.createTextNode(o.best_season.detail)]),
+    el('p', { class: 'row' }, [el('b', { text: '얽힌 이야기' }), document.createTextNode(o.story)])
+  ]);
+  if (o.tips) art.appendChild(el('div', { class: 'tip' }, [el('b', { text: '탐방 안내  ' }), document.createTextNode(o.tips)]));
+  list.appendChild(art);
+});
+</script>
+</body>
+</html>

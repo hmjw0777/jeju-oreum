@@ -212,7 +212,9 @@
         await setOptions(card, q.options);
         if (q.other) await addOther(card);
       }
-      const required = (q.type === 'short' || q.type === 'paragraph') ? !!opt.requireText : opt.requireChoice !== false;
+      // 엑셀의 '필수' 칸 값을 우선 쓰고, 없으면(마크다운) 객관식·체크박스만 필수로 둠
+      const isText = q.type === 'short' || q.type === 'paragraph';
+      const required = typeof q.required === 'boolean' ? q.required : !isText;
       await setRequired(card, required);
       done++;
       await sleep(250);

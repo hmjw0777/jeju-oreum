@@ -1,0 +1,84 @@
+{
+  "title": "제주 오름 6곳 소개",
+  "note": "높이와 걷는 시간은 대략적인 값이며, 날씨와 체력에 따라 달라질 수 있습니다.",
+  "oreums": [
+    {
+      "id": 1,
+      "name": "성산일출봉",
+      "location": { "address": "서귀포시 성산읍 성산리", "area": "제주 동쪽 끝" },
+      "height": { "above_sea_m": 182, "own_m": null, "approximate": false },
+      "walking": {
+        "to_summit_min": { "min": 25, "max": 25 },
+        "round_trip_min": { "min": 50, "max": 50 }
+      },
+      "best_season": { "season": "봄", "detail": "3~4월, 주변 유채꽃이 활짝 필 때 / 새해 첫 일출" },
+      "story": "약 5천 년 전 얕은 바닷속에서 화산이 터져 생긴 봉우리로, 2007년 유네스코 세계자연유산에 등재되었습니다.",
+      "tips": null
+    },
+    {
+      "id": 2,
+      "name": "새별오름",
+      "location": { "address": "제주시 애월읍 봉성리", "area": "제주 서쪽 중산간" },
+      "height": { "above_sea_m": 519, "own_m": null, "approximate": false },
+      "walking": {
+        "to_summit_min": { "min": 25, "max": 25 },
+        "round_trip_min": { "min": 50, "max": 50 }
+      },
+      "best_season": { "season": "가을", "detail": "10~11월, 오름 전체가 은빛 억새로 덮일 때" },
+      "story": "초저녁 하늘에 홀로 뜬 샛별 같다고 해서 '새별오름'이라는 이름이 붙었고, 매년 봄 들불축제가 열려 오름 한쪽을 불로 태우는 장관이 펼쳐집니다.",
+      "tips": null
+    },
+    {
+      "id": 3,
+      "name": "다랑쉬오름",
+      "location": { "address": "제주시 구좌읍 세화리", "area": "제주 동쪽 중산간" },
+      "height": { "above_sea_m": 382, "own_m": 227, "approximate": true },
+      "walking": {
+        "to_summit_min": { "min": 30, "max": 40 },
+        "round_trip_min": { "min": 90, "max": 90 }
+      },
+      "best_season": { "season": "가을", "detail": "억새가 피고 하늘이 맑아 멀리 성산일출봉까지 보일 때" },
+      "story": "분화구가 보름달처럼 둥글어 '달랑쉬(월랑봉)'라 불렸으며, 반듯하고 우아한 생김새 덕분에 '오름의 여왕'이라는 별명을 얻었습니다.",
+      "tips": null
+    },
+    {
+      "id": 4,
+      "name": "용눈이오름",
+      "location": { "address": "제주시 구좌읍 종달리", "area": "제주 동쪽 중산간" },
+      "height": { "above_sea_m": 248, "own_m": 88, "approximate": true },
+      "walking": {
+        "to_summit_min": { "min": 20, "max": 20 },
+        "round_trip_min": { "min": 40, "max": 40 }
+      },
+      "best_season": { "season": "가을", "detail": "억새와 부드러운 능선 위로 노을이 지는 저녁" },
+      "story": "용이 누워 있다가 승천한 자리처럼 생겼다고 해서 '용눈이'라는 이름이 붙었고, 완만한 곡선이 아름다워 사진가들이 즐겨 찾는 오름입니다.",
+      "tips": "지정된 탐방로로만 걸어 주세요. 분화구와 능선의 풀밭을 보호하기 위해 탐방로 밖 출입은 삼가야 합니다. 바람이 강한 날이 많으니 겉옷을 챙기고, 쓰레기는 되가져가 주세요. 일몰 후에는 길이 어두우니 해지기 전에 내려오는 것이 좋습니다."
+    },
+    {
+      "id": 5,
+      "name": "따라비오름",
+      "location": { "address": "서귀포시 표선면 가시리", "area": "제주 동남쪽 중산간" },
+      "height": { "above_sea_m": 342, "own_m": 107, "approximate": true },
+      "walking": {
+        "to_summit_min": { "min": 20, "max": 25 },
+        "round_trip_min": { "min": 60, "max": 60 }
+      },
+      "best_season": { "season": "가을", "detail": "10~11월, 억새가 오름 전체를 물들일 때" },
+      "story": "분화구 세 개가 이어진 모양이 마치 어머니와 아이처럼 다정해 보여 '오름의 군무(群舞)'라는 찬사를 받으며, 옆의 모지오름(어미오름)과 짝을 이룬다고 전해집니다.",
+      "tips": null
+    },
+    {
+      "id": 6,
+      "name": "아부오름",
+      "location": { "address": "제주시 구좌읍 송당리", "area": "제주 동쪽 중산간" },
+      "height": { "above_sea_m": 301, "own_m": 51, "approximate": true },
+      "walking": {
+        "to_summit_min": { "min": 10, "max": 10 },
+        "round_trip_min": { "min": 30, "max": 30 }
+      },
+      "best_season": { "season": "가을", "detail": "억새가 피고 분화구 둘레에 노을이 드는 저녁" },
+      "story": "'아버지 오름'이라는 뜻으로 불린다고 전해지며, 둥근 분화구 안이 넓고 평평해 마치 거대한 원형 무대 같은 모습이 인상적입니다.",
+      "tips": null
+    }
+  ]
+}

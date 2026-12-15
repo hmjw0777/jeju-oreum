@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>설문지.md → 구글 폼</title>
+<style>
+  body { width: 340px; margin: 0; padding: 16px; font: 14px/1.5 -apple-system, "Malgun Gothic", sans-serif; color: #202124; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 12px; color: #5f6368; font-size: 12px; }
+  input[type=file] { width: 100%; margin-bottom: 10px; }
+  label.opt { display: block; margin: 4px 0; font-size: 13px; }
+  #preview { margin: 10px 0; padding: 8px 10px; background: #f1f3f4; border-radius: 8px; font-size: 12px; max-height: 150px; overflow: auto; }
+  #preview:empty { display: none; }
+  #preview b { display: block; margin-bottom: 4px; }
+  #preview div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  button { width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #673ab7; color: #fff; font-size: 14px; cursor: pointer; }
+  button:disabled { background: #bdbdbd; cursor: default; }
+  #msg { margin-top: 10px; font-size: 12px; min-height: 18px; }
+  #msg.err { color: #b3261e; }
+</style>
+</head>
+<body>
+  <h1>설문지.md → 구글 폼</h1>
+  <p class="sub">열려 있는 구글 폼(편집 화면)에 문항을 자동으로 만들어요.</p>
+
+  <input type="file" id="file" accept=".md,.markdown,.txt,text/markdown,text/plain">
+
+  <label class="opt"><input type="checkbox" id="setHeader" checked> 폼 제목·설명도 입력</label>
+  <label class="opt"><input type="checkbox" id="keepNumber" checked> 질문 앞에 "Q1." 번호 유지</label>
+  <label class="opt"><input type="checkbox" id="requireChoice" checked> 객관식·체크박스는 필수 응답</label>
+  <label class="opt"><input type="checkbox" id="requireText"> 주관식은 필수 응답</label>
+
+  <div id="preview"></div>
+  <button id="run" disabled>폼에 입력하기</button>
+  <div id="msg"></div>
+
+  <script src="parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

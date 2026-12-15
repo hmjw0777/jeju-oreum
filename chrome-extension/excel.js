@@ -125,11 +125,21 @@
     return x + '</worksheet>';
   }
 
-  function buildTemplate() {
+  // survey를 주면 그 내용으로 채운 엑셀을, 안 주면 빈 양식(예시 3줄)을 만듭니다.
+  function buildTemplate(survey) {
     var NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
-    var settings = sheetXml([['항목', '내용'], ['폼 제목', '여기에 폼 제목을 적어 주세요'], ['폼 설명', '여기에 폼 설명을 적어 주세요 (선택)']], { header: true, wrap: true, cols: [14, 70] });
+    var typeKo = { single: '객관식', multi: '체크박스', short: '단답형', paragraph: '장문형' };
+    var rows = SAMPLE;
+    if (survey) {
+      rows = survey.questions.map(function (q) {
+        return [q.no, q.text, typeKo[q.type], q.required === false || (q.required === undefined && (q.type === 'short' || q.type === 'paragraph')) ? 'X' : 'O', q.other ? 'O' : 'X'].concat(q.options.slice(0, MAX_OPTS));
+      });
+    }
+    var settings = sheetXml([['항목', '내용'],
+      ['폼 제목', survey ? survey.title : '여기에 폼 제목을 적어 주세요'],
+      ['폼 설명', survey ? survey.description : '여기에 폼 설명을 적어 주세요 (선택)']], { header: true, wrap: true, cols: [14, 70] });
     var last = MAX_ROWS + 1;
-    var items = sheetXml([HEAD].concat(SAMPLE), {
+    var items = sheetXml([HEAD].concat(rows), {
       header: true, wrap: true, freeze: true,
       cols: [7, 48, 11, 8, 13].concat(Array(MAX_OPTS).fill(22)),
       validations: [

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b82">
+<title>제주 여행자 불편 사항 설문</title>
+<style>
+  :root {
+    --sea: #0f6b82;
+    --sea-deep: #0a4a5c;
+    --sea-soft: #dff0f4;
+    --tang: #f58a1f;
+    --tang-deep: #d96f08;
+    --tang-soft: #fff0dd;
+    --canola: #f7d23e;
+    --basalt: #2a2d31;
+    --cream: #fffaf0;
+    --muted: #6a7479;
+    --line: #e3ddd0;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--cream);
+    color: var(--basalt);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  h1, h2 { text-wrap: balance; }
+  #app {
+    max-width: 520px; margin: 0 auto; min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; background: var(--cream);
+    position: relative;
+  }
+
+  /* 상단: 진행 바 */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--sea); color: #fff;
+    padding: 14px 18px 12px; padding-top: calc(14px + env(safe-area-inset-top));
+  }
+  .top-row { display: flex; justify-content: space-between; align-items: baseline; font-size: .85rem; opacity: .95; margin-bottom: 8px; }
+  .top-row b { font-size: .95rem; }
+  .bar { height: 10px; background: rgba(255,255,255,.28); border-radius: 999px; overflow: hidden; }
+  .bar > i {
+    display: block; height: 100%; width: 0; border-radius: 999px;
+    background: linear-gradient(90deg, var(--canola), var(--tang));
+    transition: width .35s ease;
+  }
+  .wave { display: block; width: 100%; height: 22px; margin-top: -1px; background: var(--sea); }
+  .wave svg { display: block; width: 100%; height: 100%; }
+
+  main { flex: 1; padding: 20px 18px 120px; overflow-x: hidden; }
+  .screen { animation: slide .28s ease; }
+  .screen.back { animation-name: slideBack; }
+  @keyframes slide { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+  @keyframes slideBack { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .screen, .bar > i { animation: none; transition: none; } }
+
+  .tag { display: inline-block; background: var(--tang-soft); color: var(--tang-deep); font-weight: 700; font-size: .78rem; padding: 3px 11px; border-radius: 999px; margin-bottom: 10px; }
+  h1 { font-size: 1.65rem; line-height: 1.3; margin: 6px 0 12px; color: var(--sea-deep); letter-spacing: -.02em; }
+  h2 { font-size: 1.28rem; line-height: 1.42; margin: 0 0 6px; letter-spacing: -.01em; }
+  .hint { color: var(--muted); font-size: .9rem; margin: 0 0 16px; min-height: 1.3em; }
+  .hint.warn { color: #c2410c; font-weight: 700; animation: shake .3s; }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+  /* 시작 화면 */
+  .hero { text-align: center; padding-top: 8px; }
+  .tang { width: 112px; height: 112px; margin: 6px auto 4px; display: block; }
+  .intro p { color: #444b50; margin: 0 0 10px; }
+  .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 18px 0 6px; }
+  .chips span { background: var(--sea-soft); color: var(--sea-deep); font-weight: 700; font-size: .85rem; padding: 6px 13px; border-radius: 999px; }
+
+  /* 선택지 */
+  .opts { display: grid; gap: 10px; }
+  .opt { display: block; position: relative; cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .opt .box {
+    display: flex; align-items: center; gap: 12px; min-height: 54px;
+    background: #fff; border: 2px solid var(--line); border-radius: 14px;
+    padding: 11px 14px; font-size: 1rem; transition: border-color .15s, background .15s, transform .1s;
+  }
+  .opt .mark {
+    flex: none; width: 24px; height: 24px; border: 2px solid #c9c2b2; border-radius: 50%;
+    display: grid; place-items: center; background: #fff; transition: all .15s;
+  }
+  .opt.multi .mark { border-radius: 7px; }
+  .opt .mark::after { content: ""; width: 10px; height: 6px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(-45deg) translate(1px,-1px); opacity: 0; }
+  .opt input:checked + .box { border-color: var(--tang); background: var(--tang-soft); font-weight: 700; }
+  .opt input:checked + .box .mark { background: var(--tang); border-color: var(--tang); }
+  .opt input:checked + .box .mark::after { opacity: 1; }
+  .opt input:focus-visible + .box { outline: 3px solid var(--sea); outline-offset: 2px; }
+  .opt:active .box { transform: scale(.985); }
+  .other-in, textarea {
+    width: 100%; margin-top: 8px; padding: 12px 14px; font: inherit; font-size: 1rem;
+    border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--basalt);
+  }
+  .other-in:focus, textarea:focus { outline: none; border-color: var(--sea); }
+  textarea { min-height: 170px; resize: vertical; margin-top: 0; }
+  .count { text-align: right; font-size: .8rem; color: var(--muted); margin-top: 4px; }
+
+  /* 하단 버튼 */
+  .nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 520px; z-index: 10;
+    display: flex; gap: 10px; padding: 12px 18px; padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--cream) 78%, rgba(255,250,240,0));
+  }
+  .btn {
+    font: inherit; font-weight: 700; font-size: 1.05rem; border: 0; border-radius: 14px;
+    min-height: 54px; padding: 0 20px; cursor: pointer; transition: transform .1s, opacity .15s, background .15s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.prev { background: #fff; color: var(--sea-deep); border: 2px solid var(--line); flex: 0 0 30%; }
+  .btn.next { background: var(--tang); color: #fff; flex: 1; box-shadow: 0 4px 12px rgba(245,138,31,.35); }
+  .btn.next:hover { background: var(--tang-deep); }
+  .btn.submit { background: var(--sea); box-shadow: 0 4px 12px rgba(15,107,130,.35); }
+  .btn:disabled { opacity: .4; box-shadow: none; cursor: not-allowed; }
+  .btn:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+
+  /* 감사 화면 */
+  .thanks { text-align: center; padding-top: 10px; }
+  .thanks .tang { width: 130px; height: 130px; animation: pop .6s ease; }
+  @keyframes pop { 0% { transform: scale(.3) rotate(-30deg); opacity: 0; } 70% { transform: scale(1.1) rotate(6deg); } 100% { transform: none; opacity: 1; } }
+  .thanks p { color: #444b50; margin: 0 0 8px; }
+  .small { color: var(--muted); font-size: .82rem; margin-top: 20px; }
+  .btn.again { background: #fff; color: var(--sea-deep); border: 2px solid var(--line); margin-top: 18px; width: 100%; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top" id="top">
+    <div class="top-row"><span id="section">제주 여행자 설문</span><b id="count"></b></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="bar"><i id="fill"></i></div>
+  </div>
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 520 22" preserveAspectRatio="none"><path d="M0 0H520V8C480 20 440 20 400 8C360 -4 320 -4 280 8C240 20 200 20 160 8C120 -4 80 -4 40 8C20 14 10 16 0 14Z" fill="#0f6b82"/></svg>
+  </div>
+  <main id="main" aria-live="polite"></main>
+  <div class="nav" id="nav"></div>
+</div>
+
+<script>
+const TANG_SVG =
+  '<svg class="tang" viewBox="0 0 120 120" aria-hidden="true">' +
+  '<ellipse cx="60" cy="112" rx="34" ry="5" fill="#000" opacity=".08"/>' +
+  '<circle cx="60" cy="68" r="42" fill="#f58a1f"/>' +
+  '<circle cx="60" cy="68" r="42" fill="url(#g)"/>' +
+  '<defs><radialGradient id="g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffc46b" stop-opacity=".9"/><stop offset=".6" stop-color="#f58a1f" stop-opacity="0"/></radialGradient></defs>' +
+  '<path d="M60 28c-3-8 2-14 8-17 1 7-2 13-8 17z" fill="#2f7d4a"/>' +
+  '<path d="M60 28c8-6 18-4 24 2-8 5-18 4-24-2z" fill="#3c9a5c"/>' +
+  '<rect x="58" y="22" width="4" height="10" rx="2" fill="#6b4a2a"/></svg>';
+
+const o = (t, f) => Object.assign({ t }, f || {});
+const OTHER = o('기타 (직접 입력)', { other: true });
+
+const QUESTIONS = [
+  { sec: '기본 정보', q: '연령대를 선택해 주세요.', type: 'single',
+    opts: ['10대','20대','30대','40대','50대','60대 이상'].map(t => o(t)) },
+  { sec: '기본 정보', q: '가장 최근 제주 여행은 누구와 함께했나요?', type: 'single',
+    opts: [o('혼자'), o('친구'), o('연인·부부'), o('아이를 동반한 가족'), o('어르신을 동반한 가족'), OTHER] },
+  { sec: '여행 경험', q: '가장 최근 제주 여행에서 가장 많이 이용한 이동 수단은 무엇인가요?', type: 'single',
+    opts: [o('렌터카'), o('버스'), o('택시'), o('자전거·전동 킥보드'), o('도보'), o('투어 버스·패키지 차량'), OTHER] },
+  { sec: '여행 경험', q: '제주 여행 중 불편했던 점을 모두 골라 주세요.', hint: '최대 3개까지 고를 수 있어요.', type: 'multi', max: 3,
+    opts: [o('대중교통을 이용하기 어려움 (배차 간격, 노선 등)'), o('택시를 잡거나 호출하기 어려움'), o('주차 공간이 부족함'),
+      o('주차 가능 여부를 미리 알기 어려움'), o('식당·카페 대기 시간이 김'), o('식당·카페 정보를 얻기 어려움'),
+      o('관광지가 혼잡함'), o('날씨가 바뀔 때 일정을 바꾸기 어려움'), o('숙소 예약이 어려움'),
+      o('외국어 안내나 표지판이 부족함'), o('휴대폰 신호가 약한 지역이 있음'), o('여행 비용이 예상보다 많이 듦'),
+      o('불편한 점이 없었음', { excl: true }), OTHER] },
+  { sec: '여행 경험', q: '여행 일정을 짤 때 가장 어려운 점은 무엇인가요?', hint: '하나만 골라 주세요.', type: 'single',
+    opts: [o('정보가 너무 많아 고르기 어려움'), o('장소 사이의 이동 시간을 가늠하기 어려움'), o('운영 시간이나 휴무일을 확인하기 번거로움'),
+      o('예약이 필요한지 알기 어려움'), o('동행자에게 맞는 장소를 찾기 어려움'), o('어려운 점이 없음'), OTHER] },
+  { sec: '여행 경험', q: '오름이나 올레길 같은 자연 명소에서 불편했던 점을 모두 골라 주세요.', type: 'multi',
+    opts: [o('입구 위치를 찾기 어려움'), o('걷는 도중 길을 찾기 어려움'), o('코스 난이도를 미리 알기 어려움'),
+      o('소요 시간을 미리 알기 어려움'), o('화장실이나 쉼터가 부족함'), o('주차장 위치를 알기 어려움'),
+      o('날씨에 따른 안전 정보를 얻기 어려움'), o('불편한 점이 없었음', { excl: true }),
+      o('자연 명소에 가지 않았음', { excl: true }), OTHER] },
+  { sec: '여행 경험', q: '제주 여행 정보를 주로 어디에서 얻나요?', hint: '여러 개 골라도 좋아요.', type: 'multi',
+    opts: [o('지도 앱'), o('블로그·카페 글'), o('인스타그램·유튜브 등 SNS'), o('지인'), o('관광 안내소'),
+      o('공식 관광 사이트'), o('여행 앱·예약 플랫폼'), OTHER] },
+  { sec: '여행 경험', q: '여행 중 날씨 때문에 계획을 바꿔야 했던 적이 있다면, 그 일이 얼마나 불편했나요?', type: 'single',
+    opts: [o('① 전혀 불편하지 않았다'), o('② 별로 불편하지 않았다'), o('③ 보통이다'), o('④ 꽤 불편했다'),
+      o('⑤ 매우 불편했다'), o('계획을 바꾼 적 없다')] },
+  { sec: '필요한 기능', q: '다음 중 제주 여행 앱에 있으면 가장 쓸 것 같은 기능은 무엇인가요?', hint: '하나만 골라 주세요.', type: 'single',
+    opts: [o('날씨에 맞춘 일정 추천'), o('주차장 정보'), o('화장실·쉼터 위치'), o('대중교통 경로 안내'), o('택시 호출'),
+      o('오름·올레길 코스 정보'), o('식당·카페 대기 현황'), o('여행자 후기'), o('필요한 기능 없음'), OTHER] },
+  { sec: '자유 의견', q: '제주 여행 중 불편했던 경험을 자유롭게 적어 주세요.', hint: '비워 두고 제출해도 괜찮아요.', type: 'text', optional: true }
+];
+
+const N = QUESTIONS.length;
+let step = -1;               // -1 시작, 0..N-1 문항, N 감사
+let dir = 'fwd';
+const ans = QUESTIONS.map(q => ({ sel: new Set(), other: '', text: '' }));
+
+const $ = id => document.getElementById(id);
+const main = $('main'), nav = $('nav');
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function isAnswered(i) {
+  const q = QUESTIONS[i], a = ans[i];
+  if (q.type === 'text') return true;
+  if (a.sel.size === 0) return false;
+  const otherIdx = q.opts.findIndex(x => x.other);
+  if (otherIdx >= 0 && a.sel.has(otherIdx) && !a.other.trim()) return false;
+  return true;
+}
+
+function updateTop() {
+  const done = step < 0 ? 0 : Math.min(step, N);
+  const shown = step < 0 ? 0 : (step >= N ? N : step + 1);
+  $('fill').style.width = (step >= N ? 100 : (step < 0 ? 0 : (step / N) * 100)) + '%';
+  $('bar').setAttribute('aria-valuenow', String(step >= N ? N : Math.max(step, 0)));
+  $('count').textContent = step < 0 ? '' : (step >= N ? '완료' : shown + ' / ' + N);
+  $('section').textContent = step < 0 ? '제주 여행자 설문' : (step >= N ? '제주 여행자 설문' : QUESTIONS[step].sec);
+}
+
+function setNav() {
+  nav.textContent = '';
+  if (step < 0) {
+    const b = el('button', 'btn next', '시작하기');
+    b.onclick = () => go(0);
+    nav.appendChild(b);
+    return;
+  }
+  if (step >= N) { nav.style.display = 'none'; return; }
+  nav.style.display = '';
+  const p = el('button', 'btn prev', '이전');
+  p.onclick = () => go(step - 1);
+  const last = step === N - 1;
+  const n = el('button', 'btn next' + (last ? ' submit' : ''), last ? '제출하기' : '다음');
+  n.id = 'nextBtn';
+  n.disabled = !isAnswered(step);
+  n.onclick = () => last ? submit() : go(step + 1);
+  nav.append(p, n);
+}
+
+function go(to) {
+  dir = to >= step ? 'fwd' : 'back';
+  step = to;
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+function render() {
+  main.textContent = '';
+  const s = el('div', 'screen' + (dir === 'back' ? ' back' : ''));
+  main.appendChild(s);
+  if (step < 0) renderIntro(s);
+  else if (step >= N) renderThanks(s);
+  else renderQuestion(s, step);
+  updateTop();
+  setNav();
+}
+
+function renderIntro(s) {
+  s.classList.add('hero', 'intro');
+  s.insertAdjacentHTML('beforeend', TANG_SVG);
+  s.append(el('h1', null, '제주 여행, 어디가 불편했나요?'));
+  s.append(el('p', null, '제주를 여행하며 겪은 경험을 들려주세요. 여행자에게 꼭 맞는 앱을 만드는 데 쓰입니다.'));
+  s.append(el('p', null, '이름이나 연락처는 묻지 않아요. 정답은 없으니 느끼신 대로 답해 주세요.'));
+  const c = el('div', 'chips');
+  ['총 10문항', '약 3분', '한 문항씩'].forEach(t => c.appendChild(el('span', null, t)));
+  s.append(c);
+}
+
+function renderQuestion(s, i) {
+  const q = QUESTIONS[i], a = ans[i];
+  s.append(el('span', 'tag', 'Q' + (i + 1)));
+  s.append(el('h2', null, q.q));
+  const hint = el('p', 'hint', q.hint || (q.type === 'multi' ? '해당하는 것을 모두 골라 주세요.' : ''));
+  hint.id = 'hint';
+  const baseHint = hint.textContent;
+  s.append(hint);
+
+  if (q.type === 'text') {
+    const t = document.createElement('textarea');
+    t.maxLength = 500; t.placeholder = '예) 이동하면서 겪은 일, 정보를 찾기 어려웠던 순간 등';
+    t.value = a.text; t.setAttribute('aria-label', q.q);
+    const cnt = el('div', 'count', a.text.length + ' / 500');
+    t.oninput = () => { a.text = t.value; cnt.textContent = t.value.length + ' / 500'; };
+    s.append(t, cnt);
+    return;
+  }
+
+  const multi = q.type === 'multi';
+  const wrap = el('div', 'opts');
+  wrap.setAttribute('role', multi ? 'group' : 'radiogroup');
+  let otherInput = null;
+
+  q.opts.forEach((op, idx) => {
+    const lab = el('label', 'opt' + (multi ? ' multi' : ''));
+    const inp = document.createElement('input');
+    inp.type = multi ? 'checkbox' : 'radio';
+    inp.name = 'q' + i; inp.value = idx; inp.checked = a.sel.has(idx);
+    const box = el('span', 'box');
+    box.append(el('span', 'mark'), el('span', null, op.t));
+    lab.append(inp, box);
+    wrap.appendChild(lab);
+
+    inp.onchange = () => {
+      if (!multi) {
+        a.sel = new Set([idx]);
+      } else if (inp.checked) {
+        if (op.excl) a.sel = new Set([idx]);
+        else {
+          q.opts.forEach((x, k) => { if (x.excl) a.sel.delete(k); });
+          if (q.max && a.sel.size >= q.max) {
+            inp.checked = false;
+            hint.textContent = '최대 ' + q.max + '개까지 고를 수 있어요.';
+            hint.classList.remove('warn'); void hint.offsetWidth; hint.classList.add('warn');
+            return;
+          }
+          a.sel.add(idx);
+        }
+      } else a.sel.delete(idx);
+      hint.textContent = baseHint; hint.classList.remove('warn');
+      wrap.querySelectorAll('input').forEach((x, k) => { x.checked = a.sel.has(k); });
+      syncOther(); setNav();
+    };
+  });
+  s.append(wrap);
+
+  const otherIdx = q.opts.findIndex(x => x.other);
+  if (otherIdx >= 0) {
+    otherInput = document.createElement('input');
+    otherInput.type = 'text'; otherInput.className = 'other-in'; otherInput.maxLength = 60;
+    otherInput.placeholder = '직접 입력해 주세요'; otherInput.value = a.other;
+    otherInput.setAttribute('aria-label', '기타 내용');
+    otherInput.oninput = () => { a.other = otherInput.value; setNav(); };
+    s.append(otherInput);
+  }
+  function syncOther() {
+    if (!otherInput) return;
+    const show = a.sel.has(otherIdx);
+    otherInput.style.display = show ? '' : 'none';
+    if (show && document.activeElement && document.activeElement.type !== 'text') otherInput.focus({ preventScroll: true });
+  }
+  if (otherInput) otherInput.style.display = a.sel.has(otherIdx) ? '' : 'none';
+}
+
+function collect() {
+  return QUESTIONS.map((q, i) => {
+    const a = ans[i];
+    let value;
+    if (q.type === 'text') value = a.text.trim();
+    else {
+      value = [...a.sel].sort((x, y) => x - y).map(k => q.opts[k].other ? '기타: ' + a.other.trim() : q.opts[k].t);
+      if (q.type === 'single') value = value[0] || '';
+    }
+    return { no: i + 1, question: q.q, answer: value };
+  });
+}
+
+function submit() {
+  const record = { submittedAt: new Date().toISOString(), answers: collect() };
+  try {
+    const key = 'jeju-survey-responses';
+    const all = JSON.parse(localStorage.getItem(key) || '[]');
+    all.push(record);
+    localStorage.setItem(key, JSON.stringify(all));
+  } catch (e) { /* 저장소를 쓸 수 없어도 화면은 계속 진행 */ }
+  go(N);
+}
+
+function renderThanks(s) {
+  s.classList.add('thanks');
+  s.insertAdjacentHTML('beforeend', TANG_SVG);
+  s.append(el('h1', null, '참여해 주셔서 감사합니다!'));
+  s.append(el('p', null, '들려주신 이야기는 제주 여행자에게 꼭 필요한 앱을 만드는 데 큰 힘이 됩니다.'));
+  s.append(el('p', null, '즐겁고 편안한 제주 여행 되세요 🍊'));
+  s.append(el('p', 'small', '참고: 이 화면에서는 응답이 서버로 전송되지 않고, 이 기기의 브라우저에만 저장돼요.'));
+  const again = el('button', 'btn again', '처음으로');
+  again.onclick = () => { ans.forEach(a => { a.sel = new Set(); a.other = ''; a.text = ''; }); nav.style.display = ''; go(-1); };
+  s.append(again);
+}
+
+render();
+</script>
+</body>
+</html>

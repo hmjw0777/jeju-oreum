@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제주 오름 데이터 표</title>
+<style>
+:root{--ink:#2a2a24;--mut:#6d6a5d;--line:#d8d3c0;--bg:#f6f3e9;--green:#3d6b4a;--warn:#b3402f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","맑은 고딕",sans-serif;line-height:1.55}
+header{padding:24px 24px 8px;max-width:1400px;margin:0 auto}
+h1{margin:0;font-size:24px} header p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.bar{max-width:1400px;margin:10px auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+.bar select,.bar input{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit}
+.bar label{display:inline-flex;align-items:center;gap:4px}
+.count{margin-left:auto;color:var(--mut)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 24px 40px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1180px;background:#fff;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#e8e2cc;position:sticky;top:0;white-space:nowrap}
+tbody tr:nth-child(even){background:#fbf9f1}
+td.n,td.num{text-align:right;white-space:nowrap}
+td:nth-child(3){white-space:nowrap}
+td.name{white-space:nowrap} td.name small,td small{display:block;color:var(--mut);font-size:11.5px;white-space:normal;margin-top:2px}
+.tag{display:inline-block;background:#e3eadb;color:#2f4f38;border-radius:10px;padding:1px 8px;margin:1px 3px 1px 0;font-size:12px;white-space:nowrap}
+.diff{display:inline-block;border-radius:4px;padding:1px 8px;color:#fff;font-size:12.5px}
+.d-쉬움{background:#4f8f5e}.d-보통{background:#c58a2b}.d-어려움{background:#b3402f}
+.rain{font-weight:700;font-size:12.5px}.rain.ok{color:#2c6f8f}.rain.no{color:#8b6b3a}
+.chk{display:inline-block;background:#fbe3dd;color:var(--warn);border:1px solid #e8b3a6;border-radius:4px;padding:1px 7px;font-size:12px;font-weight:700;white-space:nowrap}
+.done{display:inline-block;background:#e3eadb;color:var(--green);border-radius:4px;padding:1px 7px;font-size:12px;white-space:nowrap}
+details{margin-top:4px;font-size:12px} summary{cursor:pointer;color:var(--mut)} details ul{margin:4px 0 0;padding-left:16px;min-width:230px}
+.note{max-width:1400px;margin:0 auto;padding:0 24px 30px;color:var(--mut);font-size:12.5px}
+tr.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>제주 오름 데이터 표 <small style="font-size:14px;color:var(--mut)">(24곳)</small></h1>
+  <p>oreums.json을 표로 정리했어요. 빨간 '확인 필요'는 사실 확인이 덜 된 항목이에요.</p>
+</header>
+<div class="bar">
+  <label>지역 <select id="fr"><option value="">전체</option><option>동</option><option>서</option><option>남</option><option>북</option><option>중산간</option></select></label>
+  <label>난이도 <select id="fd"><option value="">전체</option><option>쉬움</option><option>보통</option><option>어려움</option></select></label>
+  <label>동행 <select id="fc"><option value="">전체</option><option>혼자</option><option>커플</option><option>가족</option><option>친구</option></select></label>
+  <label><input type="checkbox" id="fa"> 비 오는 날 가능만</label>
+  <label><input type="checkbox" id="fk"> 확인 필요만</label>
+  <input id="fs" type="search" placeholder="이름·태그 검색">
+  <span class="count" id="cnt"></span>
+</div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>이름 / 주소</th><th>지역</th><th>오르는 시간</th><th>난이도</th><th>어울리는 동행</th><th>분위기 태그</th><th>비 오는 날</th><th>한 줄 소개</th><th>사실 확인</th></tr></thead>
+<tbody id="tb">
+<tr data-region="동" data-diff="보통" data-comp="커플,가족,친구" data-rain="1" data-chk="0" data-name="성산일출봉">
+<td class="n">1</td>
+<td class="name"><b>성산일출봉</b><small>서귀포시 성산읍 성산리</small></td>
+<td>동</td>
+<td class="num">25분</td>
+<td><span class="diff d-보통">보통</span></td>
+<td>커플 · 가족 · 친구</td>
+<td><span class="tag">일출</span><span class="tag">바다 전망</span><span class="tag">세계유산</span><span class="tag">유채꽃</span></td>
+<td title="계단이 정비돼 있어 비 오는 날도 오를 수 있지만, 계단이 미끄럽고 바람이 세면 통제될 수 있어요."><span class="rain ok">가능</span><small>계단이 정비돼 있어 비 오는 날도 오를 수 있지만, 계단이 미끄럽고 바람이 세면 통제될 수 있어요.</small></td>
+<td>바다에서 솟은 거대한 분화구 위로 해가 뜨는, 제주 일출 1번지.</td>
+<td><span class="done">확인함</span><details><summary>내용</summary><ul><li>기존 높이·시간은 앞서 사실 확인을 거친 값. 이번에 넣은 난이도·동행·태그·비 오는 날 가능 여부는 제 판단이라 참고용.</li></ul></details></td>
+</tr>
+<tr data-region="중산간" data-diff="보통" data-comp="커플,친구,가족" data-rain="0" data-chk="0" data-name="새별오름">
+<td class="n">2</td>
+<td class="name"><b>새별오름</b><small>제주시 애월읍 봉성리</small></td>
+<td>중산간</td>
+<td class="num">25분</td>
+<td><span class="diff d-보통">보통</span></td>
+<td>커플 · 친구 · 가족</td>
+<td><span class="tag">억새</span><span class="tag">노을</span><span class="tag">한적함</span></td>
+<td title="그늘과 쉼터가 없는 풀밭 능선이라 비바람을 그대로 맞고 길이 미끄러워요."><span class="rain no">어려움</span><small>그늘과 쉼터가 없는 풀밭 능선이라 비바람을 그대로 맞고 길이 미끄러워요.</small></td>
+<td>가을이면 은빛 억새가 오름 전체를 덮는 서쪽 중산간의 대표 오름.</td>
+<td><span class="done">확인함</span><details><summary>내용</summary><ul><li>기존 높이·시간은 앞서 사실 확인을 거친 값. 이번에 넣은 난이도·동행·태그·비 오는 날 가능 여부는 제 판단이라 참고용.</li></ul></details></td>
+</tr>
+<tr data-region="중산간" data-diff="보통" data-comp="친구,커플,혼자" data-rain="0" data-chk="0" data-name="다랑쉬오름">
+<td class="n">3</td>
+<td class="name"><b>다랑쉬오름</b><small>제주시 구좌읍 세화리</small></td>
+<td>중산간</td>
+<td class="num">35분</td>
+<td><span class="diff d-보통">보통</span></td>
+<td>친구 · 커플 · 혼자</td>
+<td><span class="tag">억새</span><span class="tag">분화구</span><span class="tag">사진 명소</span><span class="tag">한적함</span></td>
+<td title="정상 쪽 계단과 능선이 비에 미끄럽고 시야가 가려 경치를 보기 어려워요."><span class="rain no">어려움</span><small>정상 쪽 계단과 능선이 비에 미끄럽고 시야가 가려 경치를 보기 어려워요.</small></td>
+<td>보름달처럼 둥근 깊은 분화구가 인상적인 &#x27;오름의 여왕&#x27;.</td>
+<td><span class="done">확인함</span><details><summary>내용</summary><ul><li>기존 높이·시간은 앞서 사실 확인을 거친 값. 이번에 넣은 난이도·동행·태그·비 오는 날 가능 여부는 제 판단이라 참고용.</li></ul></details></td>
+</tr>
+<tr data-region="중산간" data-diff="쉬움" data-comp="커플,가족,혼자,친구" data-rain="0" data-chk="0" data-name="용눈이오름">
+<td class="n">4</td>
+<td class="name"><b>용눈이오름</b><small>제주시 구좌읍 종달리</small></td>
+<td>중산간</td>
+<td class="num">20분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>커플 · 가족 · 혼자 · 친구</td>
+<td><span class="tag">노을</span><span class="tag">억새</span><span class="tag">사진 명소</span><span class="tag">부드러운 능선</span></td>
+<td title="능선 풀밭이 젖으면 미끄럽고 훼손되기 쉬워 비 오는 날은 피하는 게 좋아요."><span class="rain no">어려움</span><small>능선 풀밭이 젖으면 미끄럽고 훼손되기 쉬워 비 오는 날은 피하는 게 좋아요.</small></td>
+<td>용이 누운 듯 곡선이 고운, 걷기 쉬운 사진 명소.</td>
+<td><span class="done">확인함</span><details><summary>내용</summary><ul><li>기존 높이·시간은 앞서 사실 확인을 거친 값. 이번에 넣은 난이도·동행·태그·비 오는 날 가능 여부는 제 판단이라 참고용.</li></ul></details></td>
+</tr>
+<tr data-region="중산간" data-diff="보통" data-comp="커플,친구,혼자" data-rain="0" data-chk="0" data-name="따라비오름">
+<td class="n">5</td>
+<td class="name"><b>따라비오름</b><small>서귀포시 표선면 가시리</small></td>
+<td>중산간</td>
+<td class="num">22분</td>
+<td><span class="diff d-보통">보통</span></td>
+<td>커플 · 친구 · 혼자</td>
+<td><span class="tag">억새</span><span class="tag">분화구</span><span class="tag">한적함</span><span class="tag">사진 명소</span></td>
+<td title="분화구 능선이 젖으면 미끄럽고 바람을 막아 줄 곳이 없어요."><span class="rain no">어려움</span><small>분화구 능선이 젖으면 미끄럽고 바람을 막아 줄 곳이 없어요.</small></td>
+<td>분화구 세 개가 이어진 능선에 억새가 물드는 가을 명소.</td>
+<td><span class="done">확인함</span><details><summary>내용</summary><ul><li>기존 높이·시간은 앞서 사실 확인을 거친 값. 이번에 넣은 난이도·동행·태그·비 오는 날 가능 여부는 제 판단이라 참고용.</li></ul></details></td>
+</tr>
+<tr data-region="중산간" data-diff="쉬움" data-comp="가족,혼자,커플,친구" data-rain="0" data-chk="0" data-name="아부오름">
+<td class="n">6</td>
+<td class="name"><b>아부오름</b><small>제주시 구좌읍 송당리</small></td>
+<td>중산간</td>
+<td class="num">10분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>가족 · 혼자 · 커플 · 친구</td>
+<td><span class="tag">노을</span><span class="tag">억새</span><span class="tag">분화구</span></td>
+<td title="정상까지 짧지만 지붕 없는 풀길이라 비 오는 날은 경치가 가려져요."><span class="rain no">어려움</span><small>정상까지 짧지만 지붕 없는 풀길이라 비 오는 날은 경치가 가려져요.</small></td>
+<td>10분이면 닿는 정상에서 둥근 분화구가 한눈에 들어오는 오름.</td>
+<td><span class="done">확인함</span><details><summary>내용</summary><ul><li>기존 높이·시간은 앞서 사실 확인을 거친 값. 이번에 넣은 난이도·동행·태그·비 오는 날 가능 여부는 제 판단이라 참고용.</li></ul></details></td>
+</tr>
+<tr data-region="동" data-diff="보통" data-comp="커플,친구,혼자" data-rain="0" data-chk="1" data-name="지미봉">
+<td class="n">7</td>
+<td class="name"><b>지미봉</b><small>제주시 구좌읍 종달리</small></td>
+<td>동</td>
+<td class="num">25분</td>
+<td><span class="diff d-보통">보통</span></td>
+<td>커플 · 친구 · 혼자</td>
+<td><span class="tag">바다 전망</span><span class="tag">일출</span><span class="tag">우도 전망</span></td>
+<td title="계단과 흙길이 젖으면 미끄럽고, 비가 오면 바다 전망이 흐려져요."><span class="rain no">어려움</span><small>계단과 흙길이 젖으면 미끄럽고, 비가 오면 바다 전망이 흐려져요.</small></td>
+<td>바다 너머 우도와 성산일출봉이 한눈에 보이는 동쪽 끝 전망대.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 해발 165.8m, 오르는 시간(20~30분)은 일반 정보를 바탕으로 적은 값이라 공식 자료 확인이 필요해요.</li></ul></details></td>
+</tr>
+<tr data-region="중산간" data-diff="쉬움" data-comp="가족,커플,혼자" data-rain="0" data-chk="1" data-name="백약이오름">
+<td class="n">8</td>
+<td class="name"><b>백약이오름</b><small>서귀포시 표선면 성읍리</small></td>
+<td>중산간</td>
+<td class="num">25분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>가족 · 커플 · 혼자</td>
+<td><span class="tag">억새</span><span class="tag">분화구</span><span class="tag">한적함</span></td>
+<td title="정상 부근 풀길이 젖으면 미끄럽고 바람을 피할 곳이 없어요."><span class="rain no">어려움</span><small>정상 부근 풀길이 젖으면 미끄럽고 바람을 피할 곳이 없어요.</small></td>
+<td>완만한 길로 올라 둥근 분화구를 한 바퀴 도는 억새 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 주소를 성읍리로 고침(검색 확인). 해발 356.9m는 한 자료로만 확인됨. 오르는 시간은 자료마다 달라요. 정상 일부는 자연휴식년제로 출입이 제한될 수 있어요.</li></ul></details></td>
+</tr>
+<tr data-region="중산간" data-diff="보통" data-comp="친구,가족,혼자" data-rain="1" data-chk="1" data-name="거문오름">
+<td class="n">9</td>
+<td class="name"><b>거문오름</b><small>제주시 조천읍 선흘리</small></td>
+<td>중산간</td>
+<td class="num">60분</td>
+<td><span class="diff d-보통">보통</span></td>
+<td>친구 · 가족 · 혼자</td>
+<td><span class="tag">숲길</span><span class="tag">세계유산</span><span class="tag">용암 지형</span></td>
+<td title="예약제라 비가 와도 탐방은 가능하지만 기상이 나쁘면 통제될 수 있어요. 비 오는 날 규정은 방문 전에 센터에 확인하세요."><span class="rain ok">가능</span><small>예약제라 비가 와도 탐방은 가능하지만 기상이 나쁘면 통제될 수 있어요. 비 오는 날 규정은 방문 전에 센터에 확인하세요.</small></td>
+<td>용암이 흘러내린 길을 따라 숲을 걷는 유네스코 세계자연유산 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 정상코스 약 1시간으로 고침(자료 기준, 코스 이름은 자료마다 달라요). 사전 예약제(당일 예약 불가)이고 휴무일·운영 방식이 바뀔 수 있어요. 비 오는 날 가능 여부는 공식 기준을 못 찾았고, 기상 악화 시 통제된다고만 확인됨.</li></ul></details></td>
+</tr>
+<tr data-region="중산간" data-diff="보통" data-comp="혼자,친구" data-rain="0" data-chk="1" data-name="영주산">
+<td class="n">10</td>
+<td class="name"><b>영주산</b><small>서귀포시 성산읍 신풍리</small></td>
+<td>중산간</td>
+<td class="num">22분</td>
+<td><span class="diff d-보통">보통</span></td>
+<td>혼자 · 친구</td>
+<td><span class="tag">한적함</span><span class="tag">분화구</span><span class="tag">숲길</span></td>
+<td title="계단과 흙길이 젖으면 미끄럽고 전망이 흐려져요."><span class="rain no">어려움</span><small>계단과 흙길이 젖으면 미끄럽고 전망이 흐려져요.</small></td>
+<td>관광객이 적어 한적하게 오르는 동남쪽 중산간 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 해발 326m, 오르는 시간(20~25분)은 일반 정보를 바탕으로 적은 값이라 공식 자료 확인이 필요해요.</li></ul></details></td>
+</tr>
+<tr data-region="남" data-diff="보통" data-comp="가족,커플,친구" data-rain="1" data-chk="1" data-name="산방산">
+<td class="n">11</td>
+<td class="name"><b>산방산</b><small>서귀포시 안덕면 사계리</small></td>
+<td>남</td>
+<td class="num">18분</td>
+<td><span class="diff d-보통">보통</span></td>
+<td>가족 · 커플 · 친구</td>
+<td><span class="tag">바다 전망</span><span class="tag">사진 명소</span><span class="tag">석굴</span></td>
+<td title="산방굴사 안에서는 비를 피할 수 있지만 돌계단이 미끄러워요. 정상부는 오를 수 없어 굴사까지만 가는 코스예요."><span class="rain ok">가능</span><small>산방굴사 안에서는 비를 피할 수 있지만 돌계단이 미끄러워요. 정상부는 오를 수 없어 굴사까지만 가는 코스예요.</small></td>
+<td>바다 옆에 우뚝 선 종 모양 바위산, 산방굴사까지 오르는 남쪽의 상징.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 해발 395.2m, 산방굴사까지 시간(15~20분), 정상 출입 금지 여부와 입장 가능 시간은 일반 정보를 바탕으로 적은 값이라 공식 자료 확인이 필요해요.</li></ul></details></td>
+</tr>
+<tr data-region="남" data-diff="쉬움" data-comp="가족,커플,친구,혼자" data-rain="0" data-chk="1" data-name="송악산">
+<td class="n">12</td>
+<td class="name"><b>송악산</b><small>서귀포시 대정읍 상모리</small></td>
+<td>남</td>
+<td class="num">25분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>가족 · 커플 · 친구 · 혼자</td>
+<td><span class="tag">바다 전망</span><span class="tag">노을</span><span class="tag">화산 지형</span></td>
+<td title="해안 절벽 위 둘레길이라 바람이 세고 비까지 오면 위험해요."><span class="rain no">어려움</span><small>해안 절벽 위 둘레길이라 바람이 세고 비까지 오면 위험해요.</small></td>
+<td>바다 위 절벽 둘레길을 걸으며 형제섬을 바라보는 남쪽 해안 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 해발 104m, 둘레길 시간, 구간별 출입 제한 여부은 일반 정보를 바탕으로 적은 값이라 공식 자료 확인이 필요해요.</li></ul></details></td>
+</tr>
+<tr data-region="남" data-diff="쉬움" data-comp="커플,친구,혼자" data-rain="0" data-chk="1" data-name="군산오름">
+<td class="n">13</td>
+<td class="name"><b>군산오름</b><small>서귀포시 안덕면 창천리</small></td>
+<td>남</td>
+<td class="num">18분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>커플 · 친구 · 혼자</td>
+<td><span class="tag">일출</span><span class="tag">노을</span><span class="tag">바다 전망</span></td>
+<td title="돌계단이 비에 미끄럽고 정상에서 볼 전망이 흐려져요."><span class="rain no">어려움</span><small>돌계단이 비에 미끄럽고 정상에서 볼 전망이 흐려져요.</small></td>
+<td>짧게 올라 바다와 한라산, 일출·일몰을 함께 보는 전망 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 해발 334.5m, 오르는 시간(15~20분)은 일반 정보를 바탕으로 적은 값이라 공식 자료 확인이 필요해요.</li></ul></details></td>
+</tr>
+<tr data-region="북" data-diff="쉬움" data-comp="가족,커플,혼자,친구" data-rain="1" data-chk="1" data-name="도두봉">
+<td class="n">14</td>
+<td class="name"><b>도두봉</b><small>제주시 도두동</small></td>
+<td>북</td>
+<td class="num">12분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>가족 · 커플 · 혼자 · 친구</td>
+<td><span class="tag">바다 전망</span><span class="tag">노을</span><span class="tag">비행기 구경</span></td>
+<td title="낮고 길이 정비돼 있어 비 오는 날도 가볍게 다녀올 수 있어요. 바람은 조심하세요."><span class="rain ok">가능</span><small>낮고 길이 정비돼 있어 비 오는 날도 가볍게 다녀올 수 있어요. 바람은 조심하세요.</small></td>
+<td>제주공항 바로 옆에서 15분이면 오르는, 시내 가까운 바다 전망 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 해발 65.3m, 오르는 시간(10~15분)은 일반 정보를 바탕으로 적은 값이라 공식 자료 확인이 필요해요.</li></ul></details></td>
+</tr>
+<tr data-region="북" data-diff="쉬움" data-comp="커플,가족,혼자,친구" data-rain="1" data-chk="1" data-name="사라봉">
+<td class="n">15</td>
+<td class="name"><b>사라봉</b><small>제주시 건입동</small></td>
+<td>북</td>
+<td class="num">22분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>커플 · 가족 · 혼자 · 친구</td>
+<td><span class="tag">노을</span><span class="tag">바다 전망</span><span class="tag">시내 가까움</span></td>
+<td title="산책로가 정비된 도심 오름이라 비가 약한 날은 걸을 수 있어요."><span class="rain ok">가능</span><small>산책로가 정비된 도심 오름이라 비가 약한 날은 걸을 수 있어요.</small></td>
+<td>저녁 바다가 붉게 물드는 &#x27;사봉낙조&#x27;로 예부터 이름난, 시내 가까운 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 한 줄 소개의 &#x27;제주 8경&#x27; 표현을 &#x27;사봉낙조&#x27;로 바꿈. 해발 148.2m는 확인 필요.</li></ul></details></td>
+</tr>
+<tr data-region="북" data-diff="쉬움" data-comp="혼자,커플,친구" data-rain="1" data-chk="1" data-name="별도봉">
+<td class="n">16</td>
+<td class="name"><b>별도봉</b><small>제주시 화북동</small></td>
+<td>북</td>
+<td class="num">25분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>혼자 · 커플 · 친구</td>
+<td><span class="tag">바다 전망</span><span class="tag">숲길</span><span class="tag">산책</span></td>
+<td title="해안 산책로와 숲길이라 가벼운 비에는 걸을 수 있지만 바람이 세면 쉬어 가세요."><span class="rain ok">가능</span><small>해안 산책로와 숲길이라 가벼운 비에는 걸을 수 있지만 바람이 세면 쉬어 가세요.</small></td>
+<td>사라봉 옆에서 바다를 끼고 걷는 완만한 산책 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 해발 136m, 오르는 시간(20~25분)은 일반 정보를 바탕으로 적은 값이라 공식 자료 확인이 필요해요.</li></ul></details></td>
+</tr>
+<tr data-region="중산간" data-diff="보통" data-comp="가족,친구,혼자" data-rain="1" data-chk="1" data-name="어승생악">
+<td class="n">17</td>
+<td class="name"><b>어승생악</b><small>제주시 해안동</small></td>
+<td>중산간</td>
+<td class="num">30분</td>
+<td><span class="diff d-보통">보통</span></td>
+<td>가족 · 친구 · 혼자</td>
+<td><span class="tag">숲길</span><span class="tag">한라산 전망</span><span class="tag">전망대</span></td>
+<td title="목재 계단과 숲길이라 비 오는 날도 오를 수 있지만 안개가 짙으면 전망이 없어요."><span class="rain ok">가능</span><small>목재 계단과 숲길이라 비 오는 날도 오를 수 있지만 안개가 짙으면 전망이 없어요.</small></td>
+<td>정상에서 한라산과 제주시 시내가 내려다보이는, 계단길로 오르는 높은 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — &#x27;한라산 둘레 오름 중 가장 높다&#x27;는 표현이 사실과 다를 수 있어(윗세오름 등이 더 높음) 지움. 해발 1,169m, 오르는 시간(25~35분)은 확인 필요.</li></ul></details></td>
+</tr>
+<tr data-region="남" data-diff="보통" data-comp="혼자,친구,가족" data-rain="1" data-chk="1" data-name="물영아리오름">
+<td class="n">18</td>
+<td class="name"><b>물영아리오름</b><small>서귀포시 남원읍 수망리</small></td>
+<td>남</td>
+<td class="num">22분</td>
+<td><span class="diff d-보통">보통</span></td>
+<td>혼자 · 친구 · 가족</td>
+<td><span class="tag">습지</span><span class="tag">숲길</span><span class="tag">한적함</span><span class="tag">분화구</span></td>
+<td title="숲길 계단이라 비 오는 날도 걸을 수 있고, 비 뒤 습지가 더 풍성해 보여요. 안개 낀 날 미끄러움은 조심하세요."><span class="rain ok">가능</span><small>숲길 계단이라 비 오는 날도 걸을 수 있고, 비 뒤 습지가 더 풍성해 보여요. 안개 낀 날 미끄러움은 조심하세요.</small></td>
+<td>분화구 안에 습지가 있는 람사르 습지 오름, 숲길 계단으로 오르는 차분한 길.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 해발 508m, 오르는 시간(20~25분, 계단이 많아 더 걸릴 수 있음)은 일반 정보를 바탕으로 적은 값이라 공식 자료 확인이 필요해요.</li></ul></details></td>
+</tr>
+<tr data-region="서" data-diff="쉬움" data-comp="커플,가족,친구" data-rain="0" data-chk="1" data-name="금오름">
+<td class="n">19</td>
+<td class="name"><b>금오름</b><small>제주시 한림읍 금악리</small></td>
+<td>서</td>
+<td class="num">25분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>커플 · 가족 · 친구</td>
+<td><span class="tag">노을</span><span class="tag">분화구</span><span class="tag">호수</span><span class="tag">바다 전망</span></td>
+<td title="비가 오면 분화구 호수 경치와 협재 바다 전망이 흐려져요."><span class="rain no">어려움</span><small>비가 오면 분화구 호수 경치와 협재 바다 전망이 흐려져요.</small></td>
+<td>분화구에 물이 고인 호수와 서쪽 바다 노을을 함께 보는 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 주소를 협재리에서 금악리로 고침(검색 확인). 정상까지 시간은 자료에 따라 20~30분으로 달라 현장 확인이 필요해요.</li></ul></details></td>
+</tr>
+<tr data-region="서" data-diff="어려움" data-comp="친구,혼자" data-rain="0" data-chk="1" data-name="큰노꼬메오름">
+<td class="n">20</td>
+<td class="name"><b>큰노꼬메오름</b><small>제주시 애월읍 유수암리</small></td>
+<td>서</td>
+<td class="num">45분</td>
+<td><span class="diff d-어려움">어려움</span></td>
+<td>친구 · 혼자</td>
+<td><span class="tag">숲길</span><span class="tag">한라산 전망</span><span class="tag">억새</span></td>
+<td title="경사진 숲길과 능선이 비에 미끄러워 오르내리기 위험해요."><span class="rain no">어려움</span><small>경사진 숲길과 능선이 비에 미끄러워 오르내리기 위험해요.</small></td>
+<td>숲길을 올라 능선에서 한라산과 서쪽 평야를 내려다보는 서쪽 중산간 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 해발 833.8m, 오르는 시간(40~50분), 주소(유수암리)은 일반 정보를 바탕으로 적은 값이라 공식 자료 확인이 필요해요.</li></ul></details></td>
+</tr>
+<tr data-region="동" data-diff="쉬움" data-comp="커플,가족,친구" data-rain="0" data-chk="1" data-name="우도봉">
+<td class="n">21</td>
+<td class="name"><b>우도봉</b><small>제주시 우도면 연평리</small></td>
+<td>동</td>
+<td class="num">17분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>커플 · 가족 · 친구</td>
+<td><span class="tag">바다 전망</span><span class="tag">등대</span><span class="tag">섬 풍경</span></td>
+<td title="섬 해안 절벽 바람이 세고 비 오는 날은 배편이 막힐 수도 있어요."><span class="rain no">어려움</span><small>섬 해안 절벽 바람이 세고 비 오는 날은 배편이 막힐 수도 있어요.</small></td>
+<td>우도 동쪽 끝에서 등대와 바다를 내려다보는 섬 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 해발 132.5m, 오르는 시간(15~20분), 배편 운항 여부은 일반 정보를 바탕으로 적은 값이라 공식 자료 확인이 필요해요.</li></ul></details></td>
+</tr>
+<tr data-region="중산간" data-diff="쉬움" data-comp="가족,혼자,커플" data-rain="0" data-chk="1" data-name="손지오름">
+<td class="n">22</td>
+<td class="name"><b>손지오름</b><small>제주시 구좌읍 종달리</small></td>
+<td>중산간</td>
+<td class="num">12분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>가족 · 혼자 · 커플</td>
+<td><span class="tag">억새</span><span class="tag">한적함</span><span class="tag">부드러운 능선</span></td>
+<td title="낮고 풀밭 중심이라 비 오는 날은 길이 질척이고 볼거리가 줄어요."><span class="rain no">어려움</span><small>낮고 풀밭 중심이라 비 오는 날은 길이 질척이고 볼거리가 줄어요.</small></td>
+<td>다랑쉬오름 곁에서 짧게 올라 부드러운 능선을 보는 아담한 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 주소를 송당리에서 종달리로 고침(검색 확인). 해발 255m와 오르는 시간은 자료를 찾지 못해 근거가 없어요. 주차가 어려울 수 있어요.</li></ul></details></td>
+</tr>
+<tr data-region="서" data-diff="쉬움" data-comp="가족,혼자,친구" data-rain="1" data-chk="1" data-name="저지오름">
+<td class="n">23</td>
+<td class="name"><b>저지오름</b><small>제주시 한경면 저지리</small></td>
+<td>서</td>
+<td class="num">25분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>가족 · 혼자 · 친구</td>
+<td><span class="tag">숲길</span><span class="tag">분화구</span><span class="tag">산책</span><span class="tag">한적함</span></td>
+<td title="숲길이 대부분이라 가벼운 비에는 오히려 걷기 좋아요. 비가 많이 오면 바닥이 질척이니 조심하세요."><span class="rain ok">가능</span><small>숲길이 대부분이라 가벼운 비에는 오히려 걷기 좋아요. 비가 많이 오면 바닥이 질척이니 조심하세요.</small></td>
+<td>분화구 둘레 숲길을 걷는 서쪽의 조용한 산책 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 해발 239m, 오르는 시간(20~30분)은 일반 정보를 바탕으로 적은 값이라 공식 자료 확인이 필요해요.</li></ul></details></td>
+</tr>
+<tr data-region="중산간" data-diff="쉬움" data-comp="가족,혼자,커플" data-rain="0" data-chk="1" data-name="모지오름">
+<td class="n">24</td>
+<td class="name"><b>모지오름</b><small>서귀포시 표선면 가시리</small></td>
+<td>중산간</td>
+<td class="num">17분</td>
+<td><span class="diff d-쉬움">쉬움</span></td>
+<td>가족 · 혼자 · 커플</td>
+<td><span class="tag">억새</span><span class="tag">한적함</span><span class="tag">분화구</span></td>
+<td title="풀길이 젖으면 미끄럽고, 비가 오면 따라비오름 쪽 전망이 가려져요."><span class="rain no">어려움</span><small>풀길이 젖으면 미끄럽고, 비가 오면 따라비오름 쪽 전망이 가려져요.</small></td>
+<td>따라비오름 옆에서 가볍게 올라 억새 능선을 보는 짝꿍 오름.</td>
+<td><span class="chk">확인 필요</span><details><summary>내용</summary><ul><li>확인 필요 — 해발 301m, 오르는 시간(15~20분)은 일반 정보를 바탕으로 적은 값이라 공식 자료 확인이 필요해요.</li></ul></details></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note">7~24번은 일반적으로 알려진 정보를 바탕으로 정리한 값입니다. &#x27;check_needed&#x27;: true인 항목은 &#x27;확인 필요&#x27;로 표시했으니 공식 자료(제주관광공사 등)로 확인하세요. 난이도·동행·분위기 태그·비 오는 날 가능 여부는 모든 오름에서 제 판단 값이라 참고용입니다.</div>
+<script>
+(function(){
+var tr=[].slice.call(document.querySelectorAll('#tb tr')),c=document.getElementById('cnt');
+function g(i){return document.getElementById(i)}
+function f(){var r=g('fr').value,d=g('fd').value,m=g('fc').value,a=g('fa').checked,k=g('fk').checked,s=g('fs').value.trim().toLowerCase(),n=0;
+tr.forEach(function(t){var ok=(!r||t.dataset.region===r)&&(!d||t.dataset.diff===d)&&(!m||t.dataset.comp.split(',').indexOf(m)>-1)&&(!a||t.dataset.rain==='1')&&(!k||t.dataset.chk==='1')&&(!s||t.textContent.toLowerCase().indexOf(s)>-1);
+t.classList.toggle('hide',!ok);if(ok)n++});c.textContent=n+' / '+tr.length+'곳'}
+['fr','fd','fc','fa','fk'].forEach(function(i){g(i).addEventListener('change',f)});g('fs').addEventListener('input',f);f();
+})();
+</script>
+</body>
+</html>

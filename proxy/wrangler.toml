@@ -1,0 +1,10 @@
+# Cloudflare Workers 설정. API 키는 여기에 쓰지 않는다 (아래 README의 'secret put'으로 등록).
+name = "oreum-ai-proxy"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# 이 주소의 화면에서 온 요청만 받는다 (쉼표로 구분)
+ALLOWED_ORIGINS = "https://hmjw0777.github.io,http://localhost:8000"
+# 서버가 쓸 모델
+MODEL = "claude-haiku-5-5"

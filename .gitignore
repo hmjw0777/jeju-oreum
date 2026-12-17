@@ -1,0 +1,7 @@
+
+# 비밀 값은 올리지 않는다
+.dev.vars
+.env
+.env.*
+node_modules/
+.wrangler/

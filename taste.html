@@ -45,6 +45,21 @@
   .note{color:var(--muted);font-size:.9rem}
   .done .nav{gap:10px}
   .done .btn{white-space:nowrap;padding:12px 14px;font-size:1rem;text-align:center}
+  .rec-h{margin:22px 0 10px;font-size:1.2rem;color:var(--green)}
+  .rec{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 16px 14px;margin-bottom:12px}
+  .rec .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .rec .rank{background:var(--green);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;flex:none}
+  .rec h3{margin:0;font-size:1.25rem;color:var(--green)}
+  .rec .score{margin-left:auto;font-size:.82rem;font-weight:700;color:var(--stone);white-space:nowrap}
+  .rec .where{margin:2px 0 8px;color:var(--muted);font-size:.88rem}
+  .rec .why{background:#fbf1dc;border-left:4px solid #d9a441;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+  .rec .why b{color:var(--stone)}
+  .rec .facts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .rec .facts span{background:var(--green-soft);color:var(--green);border-radius:8px;padding:2px 9px;font-size:.84rem;font-weight:600}
+  .rec .tags span{display:inline-block;background:#f0eadb;color:var(--stone);border-radius:99px;padding:0 9px;margin:2px 4px 2px 0;font-size:.8rem}
+  .rec .one{margin:6px 0 0;font-size:.94rem}
+  .rec .rain{margin:6px 0 0;color:var(--muted);font-size:.84rem}
+  .rec .chk{margin:8px 0 0;font-size:.82rem;color:#b3402f;background:#fbe3dd;border-radius:6px;padding:5px 9px}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -72,13 +87,17 @@
     <p class="halmang">아이고, 잘 들었주.</p>
     <h2>네 취향은 이렇구나</h2>
     <ul class="sum" id="sum"></ul>
-    <p class="note">고른 것은 이 브라우저에 담아 뒀다. 이걸로 오름을 골라 주는 화면은 아직 짓는 중이라 곧 보여 주마.</p>
+    <h3 class="rec-h">이 할망이 고른 오름 셋이라</h3>
+    <div id="recs"></div>
+    <p class="note">점수는 동행·컨디션·시간·풍경이 맞을 때마다 더한 값이라(최고 13점). 높이와 시간은 대략이니 가기 전에 공식 안내를 꼭 확인하라.</p>
     <div class="nav">
       <button class="btn back" id="redo" type="button">← 다시 고르기</button>
       <a class="btn go" href="index.html" style="text-decoration:none">할망 이야기 보러 가기</a>
     </div>
   </section>
 </main>
+<script src="oreums-data.js"></script>
+<script src="recommend.js"></script>
 <script>
 var QS=[
  {key:'who',label:'누구와',halmang:'먼저 묻자꾸나.',q:'누구와 가나요?',hint:'함께 가는 사람에 맞춰 길을 골라 주마.',cols:2,opts:[['혼자','혼자서 천천히'],['커플','둘이서 오붓하게'],['가족','아이·어른 함께'],['친구','같이 신나게']]},
@@ -117,8 +136,31 @@ $('go').onclick=function(){
   try{sessionStorage.setItem('oreumPrefs',JSON.stringify({answers:ans,savedAt:new Date().toISOString()}))}catch(e){}
   var s=$('sum');s.innerHTML='';
   QS.forEach(function(Q){var li=document.createElement('li');li.innerHTML='<b></b><span></span>';li.firstChild.textContent=Q.label;li.lastChild.textContent=ans[Q.key]||'-';s.appendChild(li)});
-  $('card').hidden=true;$('progress').hidden=true;$('done').hidden=false;
+  showRecs();
+  $('card').hidden=true;$('progress').hidden=true;$('done').hidden=false;window.scrollTo(0,0);
 };
+function showRecs(){
+  var box=$('recs');box.innerHTML='';
+  var res=window.recommend(ans,window.OREUMS,3);
+  res.forEach(function(r,k){
+    var o=r.o,d=document.createElement('article');d.className='rec';
+    var rt=o.walking.round_trip_min;
+    d.innerHTML='<div class="top"><span class="rank"></span><h3></h3><span class="score"></span></div>'
+      +'<p class="where"></p><p class="why"><b>왜 골랐냐면</b> <span class="wt"></span></p>'
+      +'<div class="facts"></div><div class="tags"></div><p class="one"></p><p class="rain"></p>';
+    d.querySelector('.rank').textContent=k+1;d.querySelector('h3').textContent=o.name;
+    d.querySelector('.score').textContent=r.score+'점 / '+window.RECOMMEND_MAX+'점';
+    d.querySelector('.where').textContent=o.location.address+' · '+o.region;
+    d.querySelector('.wt').textContent=r.why;
+    var f=d.querySelector('.facts');
+    ['정상까지 '+o.climb_min+'분','왕복 '+(rt.min===rt.max?rt.max:rt.min+'~'+rt.max)+'분','난이도 '+o.difficulty].forEach(function(x){var s=document.createElement('span');s.textContent=x;f.appendChild(s)});
+    var tg=d.querySelector('.tags');o.mood_tags.forEach(function(x){var s=document.createElement('span');s.textContent='#'+x;tg.appendChild(s)});
+    d.querySelector('.one').textContent=o.one_liner;
+    d.querySelector('.rain').textContent=(o.rainy_day_ok?'☔ 비 오는 날도 가능: ':'☔ 비 오는 날은 어려움: ')+o.rainy_day_note;
+    if(o.check_needed){var c=document.createElement('p');c.className='chk';c.textContent='확인 필요 — 이 오름의 높이·시간 정보는 아직 공식 자료로 확인하지 못했다. 가기 전에 꼭 확인하라.';d.appendChild(c)}
+    box.appendChild(d);
+  });
+}
 $('redo').onclick=function(){$('done').hidden=true;$('card').hidden=false;$('progress').hidden=false;i=QS.length-1;render()};
 // 이어서 고르던 사람은 처음부터 다시 시작하되 이전 선택은 표시해 준다
 render();

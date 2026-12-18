@@ -5,14 +5,16 @@
 //   SESSION_SECRET        로그인 토큰 서명용 긴 무작위 문자열
 const crypto = require('crypto');
 
-function env(name) { const v = process.env[name]; if (!v) throw new Error('환경 변수 ' + name + ' 가 없습니다'); return v; }
+function tagged(tag) { const e = new Error(tag); e.tag = tag; return e; }   // tag 에는 비밀 값이 들어가지 않는다 (원인 분류만)
+function env(name) { const v = process.env[name]; if (!v) throw tagged('env-missing:' + name); return v; }
 
 async function db(method, table, query, body, prefer) {
-  const r = await fetch(env('SUPABASE_URL') + '/rest/v1/' + table + (query ? '?' + query : ''), {
+  let r;
+  try { r = await fetch(env('SUPABASE_URL').trim().replace(/\/+$/, '') + '/rest/v1/' + table + (query ? '?' + query : ''), {
     method: method,
-    headers: Object.assign({ apikey: env('SUPABASE_SERVICE_KEY'), Authorization: 'Bearer ' + env('SUPABASE_SERVICE_KEY'), 'Content-Type': 'application/json' }, prefer ? { Prefer: prefer } : {}),
+    headers: Object.assign({ apikey: env('SUPABASE_SERVICE_KEY').trim(), Authorization: 'Bearer ' + env('SUPABASE_SERVICE_KEY').trim(), 'Content-Type': 'application/json' }, prefer ? { Prefer: prefer } : {}),
     body: body ? JSON.stringify(body) : undefined
-  });
+  }); } catch (e) { if (e.tag) throw e; throw tagged('db-unreachable'); }
   const text = await r.text();
   let data = null; try { data = text ? JSON.parse(text) : null; } catch (e) { data = text; }
   return { ok: r.ok, status: r.status, data: data };
@@ -38,7 +40,7 @@ function bodyOf(req) { const b = req.body; if (b && typeof b === 'object') retur
 function wrap(fn) {
   return async function (req, res) {
     try { await fn(req, res); }
-    catch (e) { console.error(e); res.status(500).json({ error: '서버 설정 또는 DB 연결에 문제가 있습니다.' }); }   // 자세한 원인은 Vercel 로그에만
+    catch (e) { console.error(e); res.status(500).json({ error: '서버 설정 또는 DB 연결에 문제가 있습니다.', code: e.tag || 'internal' }); }   // 자세한 원인은 Vercel 로그에만
   };
 }
 module.exports = { db, hashPw, sign, verify, bodyOf, wrap, crypto };

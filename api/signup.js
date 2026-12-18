@@ -7,6 +7,6 @@ module.exports = L.wrap(async function (req, res) {
   const salt = L.crypto.randomBytes(16).toString('hex');
   const r = await L.db('POST', 'users', '', { username: u, salt: salt, hash: L.hashPw(p, salt) }, 'return=minimal');
   if (r.status === 409) return res.status(409).json({ error: '이미 있는 아이디입니다.' });
-  if (!r.ok) throw new Error('signup db ' + r.status + ' ' + JSON.stringify(r.data));
+  if (!r.ok) throw Object.assign(new Error('db'), { tag: 'db-http-' + r.status });
   res.status(200).json({ token: L.sign(u), username: u });
 });

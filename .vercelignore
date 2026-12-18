@@ -5,3 +5,5 @@ report.*
 docs/설문결과.xlsx
 proxy/
 wrangler.jsonc
+server.js
+supabase/

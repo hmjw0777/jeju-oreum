@@ -4,7 +4,7 @@ module.exports = L.wrap(async function (req, res) {
   const b = L.bodyOf(req), u = String(b.username || '').trim().toLowerCase(), p = String(b.password || '');
   if (!/^[a-z0-9_]{3,20}$/.test(u)) return res.status(401).json({ error: '아이디나 비밀번호가 맞지 않습니다.' });
   const r = await L.db('GET', 'users', 'username=eq.' + encodeURIComponent(u) + '&select=*');
-  if (!r.ok) throw new Error('login db ' + r.status);
+  if (!r.ok) throw Object.assign(new Error('db'), { tag: 'db-http-' + r.status });
   const rec = r.data && r.data[0];
   if (rec && rec.locked_until && new Date(rec.locked_until) > new Date()) return res.status(429).json({ error: '실패가 많아 잠시 잠겼습니다. 1분 뒤 다시 해 주세요.' });
   const ok = rec && L.crypto.timingSafeEqual(Buffer.from(L.hashPw(p, rec.salt), 'hex'), Buffer.from(rec.hash, 'hex'));

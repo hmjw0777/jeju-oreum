@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오름 도우미 — 대화로 코스 짜기</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;background:#f3efe6;color:#2b2a26;line-height:1.55}
+header{background:#2f4a3a;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:#cfe3d4;text-decoration:none;font-size:14px}
+header h1{font-size:17px;margin:0;flex:1}
+.mode{display:flex;background:#1f3328;border-radius:999px;padding:3px}
+.mode button{border:0;background:none;color:#cfe3d4;padding:6px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.mode button.on{background:#f0c14b;color:#2b2a26;font-weight:700}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 140px}
+.modehint{font-size:13px;color:#5c5a52;background:#fff;border:1px dashed #b9b29f;border-radius:10px;padding:8px 12px;margin:0 0 12px}
+.msg{display:flex;margin:10px 0}
+.msg.me{justify-content:flex-end}
+.bub{max-width:88%;padding:10px 14px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08);white-space:pre-wrap;word-break:keep-all}
+.me .bub{background:#2f4a3a;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chips button{border:1px solid #2f4a3a;background:#fff;color:#2f4a3a;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chips button:hover{background:#e6efe8}
+.trace{font-size:12.5px;color:#5c5a52;background:#ebe6d8;border-radius:10px;padding:6px 10px;margin:6px 0 0}
+.trace b{color:#2f4a3a}
+.tool{display:block}
+.card{background:#fff;border:1px solid #d9d2bf;border-radius:12px;padding:10px 12px;margin:8px 0 0}
+.step{display:flex;gap:10px;align-items:flex-start}
+.step .n{flex:none;width:28px;height:28px;border-radius:50%;background:#f0c14b;font-weight:800;display:grid;place-items:center}
+.step h3{margin:0;font-size:16px}
+.step .tm{font-size:12.5px;color:#6b685c}
+.step p{margin:2px 0 0;font-size:14px}
+.go{font-size:13px;color:#8a6d10;margin:6px 0 0 38px}
+.chk{color:#8a4b00;font-size:12.5px;background:#fff3dc;border-radius:6px;padding:2px 8px;display:inline-block;margin-top:4px}
+.note{font-size:13px;color:#5c5a52;margin:6px 0 0}
+.tag{font-size:12px;color:#fff;background:#8a6d10;border-radius:6px;padding:1px 7px;margin-right:6px}
+.tag.bot{background:#6b685c}
+form{position:fixed;left:0;right:0;bottom:0;background:#f3efe6;border-top:1px solid #d9d2bf;padding:10px 12px}
+form div{max-width:720px;margin:0 auto;display:flex;gap:8px}
+input{flex:1;font:inherit;padding:11px 14px;border:1px solid #b9b29f;border-radius:999px;background:#fff;min-width:0}
+form button{border:0;background:#2f4a3a;color:#fff;border-radius:999px;padding:0 20px;font:inherit;cursor:pointer}
+.sample{font-size:13px;margin:0 0 8px}
+.sample button{border:0;background:none;color:#2f4a3a;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.tools button{border:1px solid #8a6d10;background:#fff8e0;color:#5b4608;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+@media(max-width:560px){.cmp{grid-template-columns:1fr}}
+.cmp .col{background:#fff;border:1px solid #d9d2bf;border-radius:12px;padding:8px 10px;font-size:14px}
+.cmp h4{margin:0 0 4px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← 홈</a>
+  <h1>오름 도우미</h1>
+  <div class="mode" id="mode">
+    <button type="button" data-m="bot">챗봇</button>
+    <button type="button" data-m="agent" class="on">Agent</button>
+  </div>
+</header>
+<div class="wrap">
+  <p class="modehint" id="hint"></p>
+  <div class="tools">
+    <button type="button" id="cmpBtn">같은 질문으로 챗봇 vs Agent 비교</button>
+    <button type="button" id="resetBtn">대화 새로 시작</button>
+  </div>
+  <p class="sample">예시: <button type="button" data-s="내일 가족이랑 갈 오름 코스 짜 줘">내일 가족이랑 갈 오름 코스 짜 줘</button> · <button type="button" data-s="용눈이오름 얼마나 걸려?">용눈이오름 얼마나 걸려?</button> · <button type="button" data-s="비 오는 날 갈 오름 알려줘">비 오는 날 갈 오름</button></p>
+  <div id="log"></div>
+</div>
+<form id="f"><div><input id="in" autocomplete="off" placeholder="오름에 대해 물어보거나 코스를 부탁해 보라"><button>보내기</button></div></form>
+
+<script src="oreums-data.js"></script>
+<script src="chat-engine.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},log=$('log'),O=window.OREUMS,E=window.ChatEngine;
+  var mode='agent',state=null;
+  var HINT={bot:'챗봇 모드: 물어본 것에 답만 합니다. 코스를 부탁해도 조건을 묻지 않고 바로 한 가지 답을 냅니다.',
+            agent:'Agent 모드: 부족한 조건(이동수단·시간)을 되묻고, 오름 데이터를 조회해서, 방문 순서까지 짜 줍니다.'};
+  function setMode(m){mode=m;state=null;[].forEach.call($('mode').children,function(b){b.className=b.dataset.m===m?'on':''});$('hint').textContent=HINT[m]}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function scroll(){window.scrollTo(0,document.body.scrollHeight)}
+  function me(t){var m=el('div','msg me');m.appendChild(el('div','bub',t));log.appendChild(m);scroll()}
+  function oreumCard(o){var c=el('div','card');var h=el('h3',null,o.name);h.style.margin='0';c.appendChild(h);
+    c.appendChild(el('div','tm',o.location.address+' · 정상까지 '+o.climb_min+'분 · 난이도 '+o.difficulty));
+    c.appendChild(el('p',null,o.one_liner));if(o.check_needed)c.appendChild(el('span','chk','정보 확인 필요'));return c}
+  function stepCard(st){var c=el('div','card step');c.appendChild(el('div','n',st.order));var b=el('div');
+    b.appendChild(el('h3',null,st.o.name));
+    b.appendChild(el('div','tm','도착 '+(st.start)+'분 후 · 머무름 약 '+st.stay+'분 · 난이도 '+st.o.difficulty+' · '+st.o.location.address));
+    b.appendChild(el('p',null,st.reason));
+    b.appendChild(el('p',null,st.o.one_liner));
+    b.appendChild(el('p',null,(st.o.rainy_day_ok?'☔ 비 와도 가능: ':'☔ 비 오면 어려움: ')+st.o.rainy_day_note));
+    if(st.o.check_needed)b.appendChild(el('span','chk','정보 확인 필요 — 가기 전에 확인하라'));
+    c.appendChild(b);return c}
+  function render(r,trace){
+    var m=el('div','msg'),box=el('div');box.style.maxWidth='88%';
+    var bub=el('div','bub');var tg=el('span','tag'+(mode==='bot'?' bot':''),mode==='bot'?'챗봇':'Agent');bub.appendChild(tg);bub.appendChild(document.createTextNode(r.text));box.appendChild(bub);
+    if(trace&&trace.length){var t=el('div','trace');trace.forEach(function(x){var d=el('span','tool');d.innerHTML='🔧 <b></b> → <i></i>';d.querySelector('b').textContent=x.tool;d.querySelector('i').textContent=x.note;t.appendChild(d)});box.appendChild(t)}
+    if(r.cards)r.cards.forEach(function(c){box.appendChild(oreumCard(c.o))});
+    if(r.course){r.course.steps.forEach(function(st,i){if(i>0)box.appendChild(el('div','go','↓ 차로 약 '+st.travel+'분 이동'));box.appendChild(stepCard(st))})}
+    if(r.notes)r.notes.forEach(function(n){box.appendChild(el('p','note','※ '+n))});
+    if(r.chips){var ch=el('div','chips');r.chips.forEach(function(c){var b=el('button',null,c);b.type='button';b.onclick=function(){send(c)};ch.appendChild(b)});box.appendChild(ch)}
+    m.appendChild(box);log.appendChild(m);scroll();
+  }
+  function reply(text){
+    if(mode==='bot'){render(E.chatbotAnswer(text,O),null);return}
+    var r=E.agentTurn(text,O,state);state=r.state;render(r.reply,r.trace);
+  }
+  function send(t){t=t.trim();if(!t)return;me(t);reply(t)}
+  $('f').onsubmit=function(e){e.preventDefault();var v=$('in').value;$('in').value='';send(v)};
+  $('mode').onclick=function(e){var m=e.target.dataset&&e.target.dataset.m;if(m){setMode(m);log.appendChild(el('p','note','— '+(m==='bot'?'챗봇':'Agent')+' 모드로 바꿨습니다 —'))}};
+  document.querySelector('.sample').onclick=function(e){if(e.target.dataset.s)send(e.target.dataset.s)};
+  $('resetBtn').onclick=function(){log.innerHTML='';state=null;greet()};
+  $('cmpBtn').onclick=function(){
+    var q='내일 가족이랑 갈 오름 코스 짜 줘';me(q+'  (비교)');
+    var a=E.chatbotAnswer(q,O),g=E.agentTurn(q,O,null),g2=E.agentTurn('렌터카로 3시간 정도 가능해요',O,g.state);
+    var w=el('div','cmp'),c1=el('div','col'),c2=el('div','col');
+    c1.appendChild(el('h4',null,'챗봇: 답만 한다'));c1.appendChild(el('div',null,a.text));
+    c1.appendChild(el('div','note','→ 이동수단·시간을 모르는데 그냥 3곳을 나열함. 방문 순서도, 시간 안에 들어가는지도 모름.'));
+    c2.appendChild(el('h4',null,'Agent: 끝까지 처리한다'));c2.appendChild(el('div',null,'① '+g.reply.text));
+    c2.appendChild(el('div',null,'② (사용자: 렌터카로 3시간) → '+g2.reply.course.steps.map(function(s){return s.order+'. '+s.o.name+' ('+s.start+'~'+s.end+'분)'}).join(' → ')));
+    c2.appendChild(el('div','note','→ 조건을 되묻고, 데이터를 조회해, 시간 안에 들어가는 순서까지 짬.'));
+    w.appendChild(c1);w.appendChild(c2);var m=el('div','msg');var bx=el('div');bx.style.width='100%';bx.appendChild(w);m.appendChild(bx);log.appendChild(m);scroll();
+  };
+  function greet(){var m=el('div','msg');var b=el('div','bub','오름이 궁금하냐? 이름을 말하면 알려 주고, "코스 짜 줘"라고 하면 같이 짜 주마.');m.appendChild(b);log.appendChild(m)}
+  setMode('agent');greet();
+})();
+</script>
+</body>
+</html>

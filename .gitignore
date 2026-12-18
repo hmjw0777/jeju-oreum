@@ -8,3 +8,7 @@ node_modules/
 
 # 가입 정보와 추천 기록(개인정보)은 올리지 않는다
 data/
+
+.dev.vars*
+!.dev.vars.example
+!.env.example

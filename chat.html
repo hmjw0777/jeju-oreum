@@ -48,6 +48,16 @@ form button{border:0;background:#2f4a3a;color:#fff;border-radius:999px;padding:0
 @media(max-width:560px){.cmp{grid-template-columns:1fr}}
 .cmp .col{background:#fff;border:1px solid #d9d2bf;border-radius:12px;padding:8px 10px;font-size:14px}
 .cmp h4{margin:0 0 4px;font-size:13px}
+
+.auth{background:#fff;border-bottom:1px solid #d9d2bf;padding:8px 14px;font-size:14px}
+.auth .in{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.auth input{flex:none;width:130px;padding:6px 10px;border-radius:8px;font-size:14px}
+.auth button{border:1px solid #2f4a3a;background:#fff;color:#2f4a3a;border-radius:8px;padding:5px 10px;font:inherit;font-size:14px;cursor:pointer}
+.auth button.pri{background:#2f4a3a;color:#fff}
+.auth .st{flex:1;min-width:140px;color:#5c5a52}
+.auth .err{color:#a33;width:100%}
+.hist{background:#fff;border:1px solid #d9d2bf;border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:14px}
+.hist li{margin:4px 0}.hist small{color:#6b685c}
 </style>
 </head>
 <body>
@@ -59,6 +69,7 @@ form button{border:0;background:#2f4a3a;color:#fff;border-radius:999px;padding:0
     <button type="button" data-m="agent" class="on">Agent</button>
   </div>
 </header>
+<div class="auth"><div class="in" id="authbar"></div></div>
 <div class="wrap">
   <p class="modehint" id="hint"></p>
   <div class="tools">
@@ -66,6 +77,7 @@ form button{border:0;background:#2f4a3a;color:#fff;border-radius:999px;padding:0
     <button type="button" id="resetBtn">대화 새로 시작</button>
   </div>
   <p class="sample">예시: <button type="button" data-s="내일 가족이랑 갈 오름 코스 짜 줘">내일 가족이랑 갈 오름 코스 짜 줘</button> · <button type="button" data-s="용눈이오름 얼마나 걸려?">용눈이오름 얼마나 걸려?</button> · <button type="button" data-s="비 오는 날 갈 오름 알려줘">비 오는 날 갈 오름</button></p>
+  <div id="histbox"></div>
   <div id="log"></div>
 </div>
 <form id="f"><div><input id="in" autocomplete="off" placeholder="오름에 대해 물어보거나 코스를 부탁해 보라"><button>보내기</button></div></form>
@@ -105,7 +117,7 @@ form button{border:0;background:#2f4a3a;color:#fff;border-radius:999px;padding:0
   }
   function reply(text){
     if(mode==='bot'){render(E.chatbotAnswer(text,O),null);return}
-    var r=E.agentTurn(text,O,state);state=r.state;render(r.reply,r.trace);
+    var r=E.agentTurn(text,O,state);state=r.state;render(r.reply,r.trace);saveCourse(r.reply,JSON.parse(JSON.stringify(state.slots)));
   }
   function send(t){t=t.trim();if(!t)return;me(t);reply(t)}
   $('f').onsubmit=function(e){e.preventDefault();var v=$('in').value;$('in').value='';send(v)};
@@ -124,6 +136,45 @@ form button{border:0;background:#2f4a3a;color:#fff;border-radius:999px;padding:0
     w.appendChild(c1);w.appendChild(c2);var m=el('div','msg');var bx=el('div');bx.style.width='100%';bx.appendChild(w);m.appendChild(bx);log.appendChild(m);scroll();
   };
   function greet(){var m=el('div','msg');var b=el('div','bub','오름이 궁금하냐? 이름을 말하면 알려 주고, "코스 짜 줘"라고 하면 같이 짜 주마.');m.appendChild(b);log.appendChild(m)}
+
+  // ---------- 로그인 / 기록 (server.js 가 있을 때만 동작. 없으면 게스트로 쓴다) ----------
+  var token=null,user=null,serverOk=null;
+  try{token=localStorage.getItem('oreumToken')}catch(e){}
+  function call(path,method,data){
+    var h={'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;
+    return fetch(path,{method:method||'GET',headers:h,body:data?JSON.stringify(data):undefined}).then(function(r){return r.json().then(function(j){j._status=r.status;return j})});
+  }
+  function bar(msg,isErr){
+    var b=$('authbar');b.innerHTML='';
+    if(user){var st=el('span','st','✅ '+user+' 님으로 로그인 중 · 코스를 짜면 기록이 저장됩니다');b.appendChild(st);
+      var h=el('button',null,'내 기록 보기');h.type='button';h.onclick=showHist;b.appendChild(h);
+      var o=el('button',null,'로그아웃');o.type='button';o.onclick=function(){call('/api/logout','POST').finally(function(){token=null;user=null;try{localStorage.removeItem('oreumToken')}catch(e){}$('histbox').innerHTML='';bar()})};b.appendChild(o);return}
+    b.appendChild(el('span','st',serverOk===false?'게스트로 사용 중 (기록 서버에 연결되지 않아 로그인할 수 없습니다)':'게스트로 사용 중 · 기록은 저장되지 않습니다'));
+    if(serverOk===false)return;
+    var u=el('input');u.placeholder='아이디';u.autocomplete='username';u.maxLength=20;
+    var p=el('input');p.type='password';p.placeholder='비밀번호';p.autocomplete='current-password';p.maxLength=64;
+    function go(kind){call('/api/'+kind,'POST',{username:u.value,password:p.value}).then(function(r){if(r.token){token=r.token;user=r.username;try{localStorage.setItem('oreumToken',token)}catch(e){}bar()}else bar(r.error||'실패했습니다',true)}).catch(function(){bar('서버에 연결하지 못했습니다',true)})}
+    var l=el('button','pri','로그인');l.type='button';l.onclick=function(){go('login')};
+    var j=el('button',null,'가입');j.type='button';j.onclick=function(){go('signup')};
+    [u,p,l,j].forEach(function(x){b.appendChild(x)});
+    if(msg)b.appendChild(el('div','err',msg));
+  }
+  function saveCourse(r,slots){
+    if(!user||!r.course)return;
+    var names=r.course.steps.map(function(s){return s.o.name});
+    call('/api/history','POST',{type:'course',title:names.join(' → '),conditions:slots,oreumIds:r.course.steps.map(function(s){return s.o.id}),summary:r.text}).then(function(x){
+      var n=el('p','note',x.id?'💾 이 코스를 내 기록에 저장했습니다.':'기록 저장에 실패했습니다: '+(x.error||''));log.appendChild(n);
+      if(x._status===401){token=null;user=null;bar('로그인이 풀렸습니다. 다시 로그인해 주세요.',true)}scroll()}).catch(function(){});
+  }
+  function showHist(){
+    call('/api/history').then(function(r){var box=$('histbox');box.innerHTML='';
+      var d=el('div','hist');d.appendChild(el('b',null,'내 추천 기록 ('+(r.items||[]).length+'개)'));
+      var ul=el('ul');ul.style.paddingLeft='18px';
+      (r.items||[]).forEach(function(h){var li=el('li');li.appendChild(document.createTextNode(h.title+' '));var c=h.conditions||{};li.appendChild(el('small',null,'('+new Date(h.at).toLocaleString('ko-KR')+(c.transport?' · '+c.transport:'')+(c.time?' · '+E.fmtHours(c.time):'')+')'));ul.appendChild(li)});
+      if(!(r.items||[]).length)ul.appendChild(el('li',null,'아직 기록이 없습니다. Agent 모드로 코스를 짜 보세요.'));
+      d.appendChild(ul);box.appendChild(d)}).catch(function(){});
+  }
+  call('/api/me').then(function(r){serverOk=true;if(r.username){user=r.username}else{token=null;try{localStorage.removeItem('oreumToken')}catch(e){}}bar()}).catch(function(){serverOk=false;bar()});
   setMode('agent');greet();
 })();
 </script>

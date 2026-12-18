@@ -8,7 +8,15 @@ const crypto = require('crypto');
 function tagged(tag) { const e = new Error(tag); e.tag = tag; return e; }   // tag 에는 비밀 값이 들어가지 않는다 (원인 분류만)
 function env(name) { const v = process.env[name]; if (!v) throw tagged('env-missing:' + name); return v; }
 
+// 값을 알려 주지 않고 형식만 검사한다 (어느 환경 변수가 잘못됐는지 알려 주기 위해)
+function checkEnv() {
+  const url = env('SUPABASE_URL').trim(), key = env('SUPABASE_SERVICE_KEY').trim();
+  if (!/^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(url)) throw tagged('SUPABASE_URL-format');          // 예: https://xxxx.supabase.co (따옴표·경로·공백이 있으면 안 됨)
+  if (!/^[A-Za-z0-9._\-]{20,}$/.test(key)) throw tagged('SUPABASE_SERVICE_KEY-format');                      // 따옴표·공백·줄바꿈이 있으면 안 됨
+  if (env('SESSION_SECRET').length < 16) throw tagged('SESSION_SECRET-short');
+}
 async function db(method, table, query, body, prefer) {
+  checkEnv();
   let r;
   try { r = await fetch(env('SUPABASE_URL').trim().replace(/\/+$/, '') + '/rest/v1/' + table + (query ? '?' + query : ''), {
     method: method,

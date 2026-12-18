@@ -1,6 +1,6 @@
 // 오름 추천 AI 프록시 (Cloudflare Workers)
-// 화면(taste.html)이 보낸 요청을 받아 Anthropic API를 부르고, 답을 {text}로 돌려준다.
-// API 키는 이 코드에 없다. 배포한 Worker의 Secret(ANTHROPIC_API_KEY)에서만 읽는다.
+// 화면(taste.html)이 보낸 요청을 받아 Gemini(기본) 또는 Anthropic API를 부르고, 답을 {text}로 돌려준다.
+// API 키는 이 코드에 없다. 배포한 Worker의 Secret(GEMINI_API_KEY 또는 ANTHROPIC_API_KEY)에서만 읽는다.
 
 const ENUM = {
   who: ['혼자', '커플', '가족', '친구'],
@@ -53,7 +53,9 @@ export default {
     }
     if (request.method !== 'POST') return json({ error: 'POST만 받습니다' }, 405, ok ? origin : null);
     if (!ok) return json({ error: '허용되지 않은 출처' }, 403, null);
-    if (!env.ANTHROPIC_API_KEY) return json({ error: '서버에 API 키가 등록되지 않았습니다' }, 500, origin);
+    const provider = String(env.PROVIDER || 'gemini').toLowerCase();
+    const keyName = provider === 'anthropic' ? 'ANTHROPIC_API_KEY' : 'GEMINI_API_KEY';
+    if (!env[keyName]) return json({ error: '서버에 API 키(' + keyName + ')가 등록되지 않았습니다' }, 500, origin);
 
     const raw = await request.text();
     if (raw.length > LIMIT.body) return json({ error: '요청이 너무 큼' }, 413, origin);
@@ -63,25 +65,26 @@ export default {
     if (bad) return json({ error: bad }, 400, origin);
 
     // 모델은 서버가 정한다 (화면이 보낸 model 값은 무시: 비싼 모델로 바꿔 부르는 것을 막는다)
-    const model = env.MODEL || 'claude-haiku-5-5';
     const user = '아래는 여행자의 취향(preferences)과 고를 수 있는 오름 목록(oreums)이다. 시스템 지시에 따라 JSON 하나로만 답하라.\n\n' + JSON.stringify(body.input);
+    let url, headers, payload;
+    if (provider === 'anthropic') {
+      url = 'https://api.anthropic.com/v1/messages';
+      headers = { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' };
+      payload = { model: env.MODEL || 'claude-haiku-5-5', max_tokens: 1500, system: body.system, messages: [{ role: 'user', content: user }] };
+    } else {
+      const model = env.MODEL || 'gemini-2.5-flash';
+      url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+      headers = { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY };
+      payload = {
+        system_instruction: { parts: [{ text: body.system }] },
+        contents: [{ role: 'user', parts: [{ text: user }] }],
+        generationConfig: { maxOutputTokens: 2000, responseMimeType: 'application/json' }
+      };
+    }
 
     let upstream;
     try {
-      upstream = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          'x-api-key': env.ANTHROPIC_API_KEY,
-          'anthropic-version': '2023-06-01'
-        },
-        body: JSON.stringify({
-          model: model,
-          max_tokens: 1500,
-          system: body.system,
-          messages: [{ role: 'user', content: user }]
-        })
-      });
+      upstream = await fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(payload) });
     } catch (e) {
       return json({ error: 'AI 서버에 연결하지 못함' }, 502, origin);
     }
@@ -91,7 +94,13 @@ export default {
     }
     let data;
     try { data = await upstream.json(); } catch (e) { return json({ error: 'AI 답을 읽지 못함' }, 502, origin); }
-    const text = (data.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
+    let text;
+    if (provider === 'anthropic') {
+      text = (data.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
+    } else {
+      const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+      text = parts.map(function (p) { return p.text || ''; }).join('');
+    }
     if (!text) return json({ error: 'AI 답이 비어 있음' }, 502, origin);
     return json({ text: text }, 200, origin);
   }

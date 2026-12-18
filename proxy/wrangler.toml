@@ -6,5 +6,7 @@ compatibility_date = "2026-01-01"
 [vars]
 # 이 주소의 화면에서 온 요청만 받는다 (쉼표로 구분)
 ALLOWED_ORIGINS = "https://hmjw0777.github.io,http://localhost:8000"
+# 쓸 AI: "gemini"(기본) 또는 "anthropic"
+PROVIDER = "gemini"
 # 서버가 쓸 모델
-MODEL = "claude-haiku-5-5"
+MODEL = "gemini-2.5-flash"

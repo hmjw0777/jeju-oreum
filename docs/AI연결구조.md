@@ -118,7 +118,7 @@
 
 ## AI를 켜려면
 
-1. `proxy/README.md`대로 프록시를 배포하고, **키는 `wrangler secret put ANTHROPIC_API_KEY`로 Cloudflare에만 등록**합니다. (프록시 코드는 이 저장소에 있고, 키는 들어 있지 않습니다.)
+1. `proxy/README.md`대로 프록시를 배포하고, **키는 `wrangler secret put GEMINI_API_KEY`로 Cloudflare에만 등록**합니다. (프록시 코드는 이 저장소에 있고, 키는 들어 있지 않습니다.)
 2. `config.js`에서 `mode: 'proxy'`, `endpoint: '프록시 주소'`로 바꿉니다.
 3. 프록시의 `ALLOWED_ORIGINS`(`proxy/wrangler.toml`)에 이 사이트 주소가 들어 있어야 합니다. (기본: GitHub Pages와 `localhost:8000`)
 4. 파일을 `file://`로 열면 시스템 프롬프트 파일을 읽지 못해 규칙 추천으로 돌아갑니다. 웹 서버나 GitHub Pages로 여세요.

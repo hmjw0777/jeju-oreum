@@ -90,7 +90,11 @@ export default {
     }
     if (!upstream.ok) {
       // AI 쪽 오류 내용(키 관련 문구 등)은 화면으로 넘기지 않고 상태만 알린다
-      return json({ error: 'AI 서버가 오류로 답함', status: upstream.status }, 502, origin);
+      const detail = (await upstream.text().catch(function () { return ''; })).slice(0, 600);
+      console.log('upstream error', upstream.status, detail);          // Worker 로그(wrangler tail)에서만 보임
+      const out = { error: 'AI 서버가 오류로 답함', status: upstream.status };
+      if (env.DEBUG === '1') out.detail = detail;                       // 원인 확인용. 확인 후 DEBUG를 끈다
+      return json(out, 502, origin);
     }
     let data;
     try { data = await upstream.json(); } catch (e) { return json({ error: 'AI 답을 읽지 못함' }, 502, origin); }

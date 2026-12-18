@@ -10,3 +10,5 @@ ALLOWED_ORIGINS = "https://hmjw0777.github.io,http://localhost:8000"
 PROVIDER = "gemini"
 # 서버가 쓸 모델
 MODEL = "gemini-2.5-flash"
+# 오류 원인을 응답에 보이려면 "1" (확인 후 "0"으로)
+DEBUG = "1"
